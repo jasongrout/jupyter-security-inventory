@@ -6381,14 +6381,14 @@
     "security_policy": null
   },
   "jupyter-xeus/xeus-haskell": {
-    "head": "9328563fc9794cd00717ff4776f9406d324a6c7b",
-    "last_commit": "2026-11-14",
-    "n_files": 84,
+    "head": "8a590428a58f2b8a861aa702f32afc280434dfa1",
+    "last_commit": "2026-12-13",
+    "n_files": 85,
     "file_types": {
       "other": 10,
       "docs": 8,
       "config": 10,
-      "code": 46,
+      "code": 47,
       "media": 7,
       "notebook": 2,
       "web": 1
@@ -6419,7 +6419,7 @@
     "images": [],
     "build_requires": [],
     "mentions": {},
-    "readme": "# xeus-haskell\n\n[![Build Status](https://github.com/jupyter-xeus/xeus-haskell/actions/workflows/main.yml/badge.svg)](https://github.com/jupyter-xeus/xeus-haskell/actions/workflows/main.yml)\n[![Documentation](https://img.shields.io/badge/docs-passing-green)](https://jupyter-xeus.github.io/xeus-haskell/docs/xhaskell.pdf)\n\n`xeus-haskell` provides Haskell Jupyter kernels built on the native\n[Jupyter protocol implementation xeus](https://github.com/jupyter-xeus/xeus).\n\n| Kernel | Display name | Native JupyterLab | JupyterLite | Backend |\n| --- | --- | :---: | :---: | --- |\n| `xhaskell-mhs` | Haskell (MicroHs `<version>`) | Yes | Yes | MicroHs |\n| `xhaskell-ghc` | Haskell (GHC `<version>`) | No | Yes | GHC Wasm |\n\n## Quickstart\n\nBuild and run locally through the supplied Linux amd64 Docker development container.\n\n### Native MicroHs kernel\n\n```sh\ngit clone https://github.com/jupyter-xeus/xeus-haskell\ncd xeus-haskell\ndocker build --platform linux/amd64 -t xeus-haskell-dev .\ndocker run --rm -it --platform linux/amd64 \\\n  -v \"$PWD:/workspace\" -w /workspace xeus-haskell-dev\n# Inside the container:\npixi run -e native native\npixi run -e native serve\n```\n\n### JupyterLite kernels\n\nInside the development container:\n\n```sh\npixi run -e wasm-build wasm\npixi run -e wasm-build serve\n```\n\nThe WebAssembly build installs both kernels. `xhaskell-ghc` builds a local\nGHC Wasm resource bundle from the pinned native-bignum flavour described in `licenses.toml`;\nit does not copy `ghc-in-browser`.\n\n## Development\n\n| Environment | Purpose |\n| --- | --- |\n| `native` | Native MicroHs build, C++/Python tests, and JupyterLab |\n| `wasm-build` | Emscripten build tools and JupyterLite tasks |\n| `wasm-host` | `emscripten-wasm32` target libraries |\n| `browser-test` | Chromium/Playwright integration tests |\n| `docs` | LaTeX manual generation |\n\n`wasm` downloads the `wasm-host` target prefix automatically.\n\nRun all test tiers with:\n\n```sh\npixi run -e native test\npixi run -e wasm-build test\n```\n\nThe browser tier requires the WebAssembly build and installed kernels first.\nSee [test/README.md](test/README.md) for its coverage matrix.\n\n## Layout\n\n- `cmake/`: reusable CMake modules.\n- `docs/`: LaTeX manual and assets.\n- `notebooks/`: example notebooks.\n- `test/`: C++, Python protocol, and browser integration tests.\n- `xhaskell/common/`: shared headers and browser glue.\n- `xhaskell/microhs/`: MicroHs kernel implementation.\n- `xhaskell/ghc/`: GHC browser kernel and resource build.\n\nGenerated native and Web",
+    "readme": "# xeus-haskell\n\n[![Build Status](https://github.com/jupyter-xeus/xeus-haskell/actions/workflows/main.yml/badge.svg)](https://github.com/jupyter-xeus/xeus-haskell/actions/workflows/main.yml)\n[![Documentation](https://img.shields.io/badge/docs-passing-green)](https://jupyter-xeus.github.io/xeus-haskell/docs/xhaskell.pdf)\n\n`xeus-haskell` provides Haskell Jupyter kernels built on the native\n[Jupyter protocol implementation xeus](https://github.com/jupyter-xeus/xeus).\n\n| Kernel | Display name | Native JupyterLab | JupyterLite | Backend |\n| --- | --- | :---: | :---: | --- |\n| `xhaskell-mhs` | Haskell (MicroHs `<version>`) | Yes | Yes | MicroHs |\n| `xhaskell-ghc` | Haskell (GHC `<version>`) | No | Yes | GHC Wasm |\n\n## Selecting a backend in 0.5.0\n\nThe default native build provides MicroHs. The default Wasm build provides\nboth kernels. Use separate build and install directories for each variant.\nPass the following options to the Emscripten CMake configuration.\n\n| Wasm build | CMake option | Installed kernel |\n| --- | --- | --- |\n| MicroHs only | `-DXEUS_HASKELL_BUILD_GHC=OFF` | `xhaskell-mhs` |\n| GHC only | `-DXEUS_HASKELL_BUILD_MICROHS=OFF` | `xhaskell-ghc` |\n| Both | defaults | both |\n\nMicroHs embeds its precompiled base package and display module. To supply\na prepared MicroHs 0.17.11.0 source tree with a host `bin/mhs`, set\n`XEUS_HASKELL_MICROHS_ROOT` to its absolute path. The Wasm installation\nomits host executables and compiler sources.\n\nThe Emscripten 6.x build uses shared xeus 7 for MicroHs. GHC needs static\nxeus because its JSPI calls suspend during evaluation. CMake builds the\npinned static library when needed. For offline builds supply the xeus 7.0.0\nsource directory via `FETCHCONTENT_SOURCE_DIR_XEUS_STATIC`.\nPackagers supplying matching GHC assets separately under\n`share/xeus-haskell/ghc` can set `XEUS_HASKELL_BUILD_GHC_RESOURCES=OFF`.\nThese assets include the notebook bridge and must match the kernel release.\n\n## Quickstart\n\nBuild and run locally through the supplied Linux amd64 Docker development container.\n\n### Native MicroHs kernel\n\n```sh\ngit clone https://github.com/jupyter-xeus/xeus-haskell\ncd xeus-haskell\ndocker build --platform linux/amd64 -t xeus-haskell-dev .\ndocker run --rm -it --platform linux/amd64 \\\n  -v \"$PWD:/workspace\" -w /workspace xeus-haskell-dev\n# Inside the container:\npixi run -e native native\npixi run -e native serve\n```\n\n### JupyterLite kernels\n\nInside the development container:\n\n```sh\npixi run -e wasm-build wasm\npixi run -e wasm",
     "security_policy": null
   },
   "jupyter-xeus/xeus-lite": {
@@ -7854,8 +7854,8 @@
     "security_policy": null
   },
   "jupyter/jupyter-sphinx": {
-    "head": "c11da440123ddaf39e572b54564b4232518130a2",
-    "last_commit": "2026-12-09",
+    "head": "1593624b98f94a26e54ea337586925cfb81c2525",
+    "last_commit": "2026-12-13",
     "n_files": 73,
     "file_types": {
       "config": 8,
@@ -9457,8 +9457,8 @@
     "security_policy": null
   },
   "jupyter/security-inventory": {
-    "head": "996e7b9e5d3adfb1e5f5555c9cb27c9371f68dd0",
-    "last_commit": "2026-12-12",
+    "head": "bc7356eff827ea3ed395384c38ef8db79104d0af",
+    "last_commit": "2026-12-13",
     "n_files": 73,
     "file_types": {
       "config": 17,
@@ -13694,8 +13694,8 @@
     "security_policy": null
   },
   "jupyterhub/mybinder.org-deploy": {
-    "head": "1b9dd201c926c999eacf0170acb5f1a1d4a194d2",
-    "last_commit": "2026-12-11",
+    "head": "0c05b5287d6ed0572eed18c7aba72428f39f328c",
+    "last_commit": "2026-12-13",
     "n_files": 315,
     "file_types": {
       "other": 42,

@@ -651,7 +651,7 @@
       "description": "A demonstration JS anywidget for use with the MyST Document Engine",
       "is_fork": false,
       "owner": "Jupyter Book",
-      "ci": "success"
+      "ci": null
     },
     {
       "full_name": "jupyter-book/example-js-plugin",
@@ -1965,7 +1965,7 @@
       "description": "Jupyter GitHub inventory tools for public security purposes",
       "is_fork": false,
       "owner": "Jupyter Security",
-      "ci": null
+      "ci": "success"
     },
     {
       "full_name": "jupyter/software-steering-council-team-compass",
