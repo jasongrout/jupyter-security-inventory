@@ -19,10 +19,14 @@ import html
 import json
 import re
 import shutil
+import sys
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import quote, urlencode
+
+sys.path.insert(0, str(Path(__file__).parents[1] / "scripts"))  # for what the docs share with the pipeline
+from common import pypi_publishing  # noqa: E402
 
 DOCS = Path(__file__).parent
 OUTPUT = DOCS.parent / "output"
@@ -739,14 +743,6 @@ def organizations(data: Data) -> list[dict]:
             entry = {"name": org, "repos": len(names), "dot_github": github in names, "security_policy": policy(github)}
             found.append(entry | {"own": own})
     return found
-
-
-def pypi_publishing(workflows: dict) -> str | None:
-    """How a repo's workflows seem to publish to PyPI, which says what it takes to get attestations."""
-    if any("PYPI" in secret or "TWINE" in secret for secret in map(str.upper, workflows.get("secrets", []))):
-        return "token"
-    publishes = workflows.get("publishes", [])
-    return "workflow" if "pypi" in publishes else "releaser" if "jupyter_releaser" in publishes else None
 
 
 def npm_packages(repo: dict) -> list[dict]:
