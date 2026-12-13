@@ -2995,8 +2995,8 @@
     "security_policy": null
   },
   "jupyter-book/myst-theme": {
-    "head": "833f72913ebc26198f4d5f01a43d99ed40cc13ad",
-    "last_commit": "2026-12-08",
+    "head": "18aacd2870444007ac198f3f7df7c3181c6c6ab6",
+    "last_commit": "2026-12-12",
     "n_files": 485,
     "file_types": {
       "docs": 83,
@@ -6619,8 +6619,8 @@
     "security_policy": null
   },
   "jupyter-xeus/xeus-python-shell": {
-    "head": "1e310157d1659ad37a61db9b8990271b5e1c2f3a",
-    "last_commit": "2026-12-10",
+    "head": "e3a5e91cc76bdc44ee949fd701316483cc4ee214",
+    "last_commit": "2026-12-12",
     "n_files": 12,
     "file_types": {
       "config": 2,
@@ -6724,8 +6724,8 @@
     "security_policy": null
   },
   "jupyter-xeus/xeus-r": {
-    "head": "bf6abe342f8e59b5f58991ecf8b20c2075ab7895",
-    "last_commit": "2026-12-11",
+    "head": "fb9f4850f37807c76ccfa6cb75672299a1508b09",
+    "last_commit": "2026-12-12",
     "n_files": 165,
     "file_types": {
       "docs": 16,
@@ -9457,8 +9457,8 @@
     "security_policy": null
   },
   "jupyter/security-inventory": {
-    "head": "3e33e797adb408a55d9133d46d7dcfb1afba6a59",
-    "last_commit": "2026-12-11",
+    "head": "996e7b9e5d3adfb1e5f5555c9cb27c9371f68dd0",
+    "last_commit": "2026-12-12",
     "n_files": 73,
     "file_types": {
       "config": 17,
@@ -12865,14 +12865,14 @@
     "security_policy": null
   },
   "jupyterhub/jupyter-server-proxy": {
-    "head": "65c1c8b1424975d7e11b81236940b587c190e9ec",
-    "last_commit": "2026-12-01",
-    "n_files": 90,
+    "head": "b6ebc256e03df70bc426dd06bafac5b893b56e7a",
+    "last_commit": "2026-12-12",
+    "n_files": 91,
     "file_types": {
       "other": 10,
       "config": 17,
       "docs": 17,
-      "code": 38,
+      "code": 39,
       "media": 7,
       "web": 1
     },
@@ -12944,14 +12944,14 @@
     "security_policy": null
   },
   "jupyterhub/jupyterhub": {
-    "head": "5dac529d0c5e547284cb896a0065fe7f41567adc",
-    "last_commit": "2026-12-09",
-    "n_files": 429,
+    "head": "13ccd64dc9844de1d1bac8a29901124f5785a6d0",
+    "last_commit": "2026-12-12",
+    "n_files": 431,
     "file_types": {
       "other": 18,
       "config": 25,
-      "docs": 111,
-      "code": 203,
+      "docs": 112,
+      "code": 204,
       "web": 33,
       "media": 37,
       "notebook": 2
@@ -14259,8 +14259,8 @@
     "security_policy": null
   },
   "jupyterhub/repo2docker": {
-    "head": "89bdda4182b5072af410d873e87e9bb628f23b9d",
-    "last_commit": "2026-12-10",
+    "head": "d7d040576ce5da13a486ff04514e46d94e2c762b",
+    "last_commit": "2026-12-12",
     "n_files": 383,
     "file_types": {
       "config": 73,
@@ -14325,7 +14325,7 @@
         "container"
       ],
       "pull_request_target": {},
-      "tested_python": "3.13"
+      "tested_python": "3.14"
     },
     "uses": [
       "actions/checkout@v7",
@@ -15940,8 +15940,8 @@
     "security_policy": null
   },
   "jupyterlab/jupyter-ai": {
-    "head": "e2b488983a731202f057d6652111394630190733",
-    "last_commit": "2026-12-11",
+    "head": "c6427d8af7b93f93c5b3f5cbb8e9d5b5c73baf25",
+    "last_commit": "2026-12-12",
     "n_files": 216,
     "file_types": {
       "other": 22,
@@ -16127,14 +16127,14 @@
     "security_policy": null
   },
   "jupyterlab/jupyter-builder": {
-    "head": "707c58abf93ff2b3f27bd91547e128050a08c5e8",
-    "last_commit": "2026-12-09",
-    "n_files": 66,
+    "head": "a173b087ca8f5bc57fb725e469f5828e6cfeaa42",
+    "last_commit": "2026-12-12",
+    "n_files": 68,
     "file_types": {
       "config": 19,
       "other": 4,
       "docs": 5,
-      "code": 38
+      "code": 40
     },
     "packages": [
       {
@@ -16193,7 +16193,7 @@
         ".pre-commit-config.yaml"
       ]
     },
-    "readme": "# Jupyter Builder\n\n[![Jupyter Builder Tests](https://github.com/jupyterlab/jupyter-builder/actions/workflows/builder-tests.yml/badge.svg)](https://github.com/jupyterlab/jupyter-builder/actions/workflows/builder-tests.yml)\n[![version on npm](https://img.shields.io/npm/v/@jupyter/builder.svg)](https://www.npmjs.com/package/@jupyter/builder)\n[![version on PyPI](https://img.shields.io/pypi/v/jupyter-builder.svg)](https://pypi.org/project/jupyter-builder/)\n[![version on conda-forge](https://img.shields.io/conda/vn/conda-forge/jupyter-builder.svg)](https://anaconda.org/conda-forge/jupyter-builder)\n\nBuild tools for JupyterLab extensions — extracted from the core [JupyterLab](https://github.com/jupyterlab/jupyterlab) codebase to be maintained and used independently.\n\n## Installation\n\n```bash\npip install jupyter_builder\n```\n\n## CLI\n\n### `build`\n\nCompile the extension JavaScript assets for consumption by a Jupyter app.\n\n```bash\njupyter-builder build <path/to/extension>\n```\n\n### `develop`\n\nInstall extension assets in development mode (analogous to `pip install -e`). Uses a symlink by default.\n\n```bash\njupyter-builder develop <path/to/extension>\n```\n\n### `watch`\n\nAutomatically rebuild development assets when source files change.\n\n```bash\njupyter-builder watch <path/to/extension>\n```\n\n> For advanced configuration, see the [Advanced](#advanced) section for available flags.\n\n## `jlpm`\n\n`jupyter-builder` ships `jlpm`, a Jupyter-aware Node.js package manager wrapper:\n\n```bash\njlpm install\njlpm build\n```\n\n## Advanced\n\n### CLI flags\n\n<details>\n<summary><code>build</code></summary>\n\n| Flag                         | Description                                                            |\n| ---------------------------- | ---------------------------------------------------------------------- |\n| `--development`              | Build in development mode (default: `False`)                           |\n| `--source-map`               | Generate source maps (default: `False`)                                |\n| `--static-url=<url>`         | Set the URL for static assets                                          |\n| `--core-version=<version>`   | JupyterLab core version to build against                               |\n| `--core-package-file=<path>` | Path to a core application `package.json` (overrides `--core-version`) |\n\n</details>\n\n<details>\n<summary><code>develop</code></summary>\n\n| Flag                         | Description                                  |\n| ----------------------",
+    "readme": "# Jupyter Builder\n\n[![Jupyter Builder Tests](https://github.com/jupyterlab/jupyter-builder/actions/workflows/builder-tests.yml/badge.svg)](https://github.com/jupyterlab/jupyter-builder/actions/workflows/builder-tests.yml)\n[![version on npm](https://img.shields.io/npm/v/@jupyter/builder.svg)](https://www.npmjs.com/package/@jupyter/builder)\n[![version on PyPI](https://img.shields.io/pypi/v/jupyter-builder.svg)](https://pypi.org/project/jupyter-builder/)\n[![version on conda-forge](https://img.shields.io/conda/vn/conda-forge/jupyter-builder.svg)](https://anaconda.org/conda-forge/jupyter-builder)\n\nBuild tools for JupyterLab extensions — extracted from the core [JupyterLab](https://github.com/jupyterlab/jupyterlab) codebase to be maintained and used independently.\n\n## Installation\n\n```bash\npip install jupyter_builder\n```\n\n## CLI\n\n### `build`\n\nCompile the extension JavaScript assets for consumption by a Jupyter app.\n\n```bash\njupyter-builder build <path/to/extension>\n```\n\n### `develop`\n\nInstall extension assets in development mode (analogous to `pip install -e`). Uses a symlink by default.\n\n```bash\njupyter-builder develop <path/to/extension>\n```\n\n### `watch`\n\nAutomatically rebuild development assets when source files change.\n\n```bash\njupyter-builder watch <path/to/extension>\n```\n\n> For advanced configuration, see the [Advanced](#advanced) section for available flags.\n\n## `jlpm`\n\n`jupyter-builder` ships `jlpm`, a Jupyter-aware Node.js package manager wrapper:\n\n```bash\njlpm install\njlpm build\n```\n\n`jlpm dedupe --strategy fewerHighest` locks fewer versions of each package than `yarn dedupe`, as the `fewerHighest` strategy of [yarn-berry-deduplicate](https://www.npmjs.com/package/yarn-berry-deduplicate) does. It keeps the versions that satisfy the most ranges and gives each range the highest of them that satisfies it, so a range can move to a lower version that another range already uses. Aliases and tags keep their version. It takes the options of `yarn dedupe`, such as `--check`, but no package patterns.\n\n## Advanced\n\n### CLI flags\n\n<details>\n<summary><code>build</code></summary>\n\n| Flag                         | Description                                                            |\n| ---------------------------- | ---------------------------------------------------------------------- |\n| `--development`              | Build in development mode (default: `False`)                           |\n| `--source-map`               | Generate source maps (default: `False`)  ",
     "security_policy": null
   },
   "jupyterlab/jupyter-chat": {
@@ -16615,11 +16615,11 @@
     "security_policy": null
   },
   "jupyterlab/jupyterlab": {
-    "head": "ba621d8f7928c5fcc43020c4f207208ff4fb7e3d",
-    "last_commit": "2026-12-11",
-    "n_files": 3158,
+    "head": "4dadf0666c0e56042a2447050f76c224809d876c",
+    "last_commit": "2026-12-12",
+    "n_files": 3160,
     "file_types": {
-      "config": 608,
+      "config": 610,
       "other": 24,
       "docs": 186,
       "code": 1426,

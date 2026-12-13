@@ -1104,7 +1104,7 @@
     {"topic": "pypi-attestations", "repo": "jupyter-xeus/xeus-nelson", "status": "n/a", "reason": "No PyPI package.", "via": [], "evidence": []},
     {"topic": "pypi-attestations", "repo": "jupyter-xeus/xeus-octave", "status": "n/a", "reason": "No PyPI package.", "via": [], "evidence": []},
     {"topic": "pypi-attestations", "repo": "jupyter-xeus/xeus-python", "status": "n/a", "reason": "No PyPI package.", "via": [], "evidence": []},
-    {"topic": "pypi-attestations", "repo": "jupyter-xeus/xeus-python-shell", "status": "missing", "reason": "The latest release of xeus-python-shell (2026-12-10) has no attestations.", "via": [], "evidence": []},
+    {"topic": "pypi-attestations", "repo": "jupyter-xeus/xeus-python-shell", "status": "missing", "reason": "The latest release of xeus-python-shell (2026-12-12) has no attestations.", "via": [], "evidence": []},
     {"topic": "pypi-attestations", "repo": "jupyter-xeus/xeus-python-wheel", "status": "missing", "reason": "The latest release of xeus-python (2026-07-07) has no attestations.", "via": [], "evidence": []},
     {"topic": "pypi-attestations", "repo": "jupyter-xeus/xeus-r", "status": "n/a", "reason": "No PyPI package.", "via": [], "evidence": []},
     {"topic": "pypi-attestations", "repo": "jupyter-xeus/xeus-sql", "status": "n/a", "reason": "No PyPI package.", "via": [], "evidence": []},
