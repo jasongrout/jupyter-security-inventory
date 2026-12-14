@@ -1,5 +1,5 @@
 {
-  "fetched_on": "2026-12-13",
+  "fetched_on": "2026-12-14",
   "orgs": [
     "binder-examples",
     "binderhub-ci-repos",
@@ -1965,7 +1965,7 @@
       "description": "Jupyter GitHub inventory tools for public security purposes",
       "is_fork": false,
       "owner": "Jupyter Security",
-      "ci": "success"
+      "ci": null
     },
     {
       "full_name": "jupyter/software-steering-council-team-compass",
@@ -2865,7 +2865,7 @@
       "description": "Deployment config files for mybinder.org",
       "is_fork": false,
       "owner": "JupyterHub and Binder",
-      "ci": "failure"
+      "ci": "success"
     },
     {
       "full_name": "jupyterhub/mybinder.org-user-guide",

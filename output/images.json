@@ -17,7 +17,7 @@
       "name": "nbviewer",
       "tag": "latest",
       "last_published": "2020-12-02",
-      "pulls": 3896,
+      "pulls": 3901,
       "reference": "docker.io/ipython/nbviewer:latest",
       "repo": null,
       "reason": null
@@ -39,7 +39,7 @@
       "name": "scipyserver",
       "tag": "latest",
       "last_published": "2016-06-21",
-      "pulls": 321212,
+      "pulls": 321216,
       "reference": "docker.io/ipython/scipyserver:latest",
       "repo": null,
       "reason": null
@@ -50,7 +50,7 @@
       "name": "scipystack",
       "tag": "latest",
       "last_published": "2015-07-23",
-      "pulls": 15126,
+      "pulls": 15128,
       "reference": "docker.io/ipython/scipystack:latest",
       "repo": null,
       "reason": null
@@ -61,7 +61,7 @@
       "name": "all-spark-notebook",
       "tag": "latest",
       "last_published": "2023-10-20",
-      "pulls": 75239598,
+      "pulls": 75239968,
       "reference": "docker.io/jupyter/all-spark-notebook:latest",
       "repo": "jupyter/docker-stacks",
       "reason": "linked from the registry description"
@@ -72,7 +72,7 @@
       "name": "base-notebook",
       "tag": "latest",
       "last_published": "2023-10-20",
-      "pulls": 14962151,
+      "pulls": 14963038,
       "reference": "docker.io/jupyter/base-notebook:latest",
       "repo": "jupyter/docker-stacks",
       "reason": "linked from the registry description"
@@ -94,7 +94,7 @@
       "name": "datascience-notebook",
       "tag": "latest",
       "last_published": "2023-10-20",
-      "pulls": 36423951,
+      "pulls": 36425312,
       "reference": "docker.io/jupyter/datascience-notebook:latest",
       "repo": "jupyter/docker-stacks",
       "reason": "linked from the registry description"
@@ -105,7 +105,7 @@
       "name": "demo",
       "tag": "latest",
       "last_published": "2017-12-18",
-      "pulls": 82085,
+      "pulls": 82154,
       "reference": "docker.io/jupyter/demo:latest",
       "repo": null,
       "reason": null
@@ -116,7 +116,7 @@
       "name": "docker-stacks-foundation",
       "tag": "latest",
       "last_published": "2023-10-20",
-      "pulls": 212988,
+      "pulls": 213660,
       "reference": "docker.io/jupyter/docker-stacks-foundation:latest",
       "repo": "jupyter/docker-stacks",
       "reason": "linked from the registry description"
@@ -127,7 +127,7 @@
       "name": "julia-notebook",
       "tag": "latest",
       "last_published": "2023-10-20",
-      "pulls": 32763,
+      "pulls": 32764,
       "reference": "docker.io/jupyter/julia-notebook:latest",
       "repo": "jupyter/docker-stacks",
       "reason": "linked from the registry description"
@@ -138,7 +138,7 @@
       "name": "minimal-notebook",
       "tag": "latest",
       "last_published": "2023-10-20",
-      "pulls": 22711312,
+      "pulls": 22712946,
       "reference": "docker.io/jupyter/minimal-notebook:latest",
       "repo": "jupyter/docker-stacks",
       "reason": "linked from the registry description"
@@ -149,7 +149,7 @@
       "name": "nature-base",
       "tag": "latest",
       "last_published": "2015-11-14",
-      "pulls": 1577,
+      "pulls": 1580,
       "reference": "docker.io/jupyter/nature-base:latest",
       "repo": null,
       "reason": null
@@ -160,7 +160,7 @@
       "name": "nature-demo",
       "tag": "latest",
       "last_published": "2015-11-12",
-      "pulls": 2917,
+      "pulls": 2921,
       "reference": "docker.io/jupyter/nature-demo:latest",
       "repo": null,
       "reason": null
@@ -171,7 +171,7 @@
       "name": "nbcache",
       "tag": "latest",
       "last_published": "2017-08-27",
-      "pulls": 3333,
+      "pulls": 3335,
       "reference": "docker.io/jupyter/nbcache:latest",
       "repo": null,
       "reason": null
@@ -182,7 +182,7 @@
       "name": "nbviewer",
       "tag": "latest",
       "last_published": "2022-01-28",
-      "pulls": 2841700,
+      "pulls": 2841791,
       "reference": "docker.io/jupyter/nbviewer:latest",
       "repo": "jupyter/nbviewer",
       "reason": "named like the image"
@@ -193,7 +193,7 @@
       "name": "nbviewer-statuspage",
       "tag": "latest",
       "last_published": "2020-12-02",
-      "pulls": 1714,
+      "pulls": 1717,
       "reference": "docker.io/jupyter/nbviewer-statuspage:latest",
       "repo": null,
       "reason": null
@@ -204,7 +204,7 @@
       "name": "pyspark-notebook",
       "tag": "latest",
       "last_published": "2023-10-20",
-      "pulls": 71526683,
+      "pulls": 71526967,
       "reference": "docker.io/jupyter/pyspark-notebook:latest",
       "repo": "jupyter/docker-stacks",
       "reason": "linked from the registry description"
@@ -215,7 +215,7 @@
       "name": "r-notebook",
       "tag": "latest",
       "last_published": "2023-10-20",
-      "pulls": 2554990,
+      "pulls": 2555454,
       "reference": "docker.io/jupyter/r-notebook:latest",
       "repo": "jupyter/docker-stacks",
       "reason": "linked from the registry description"
@@ -226,7 +226,7 @@
       "name": "repo2docker",
       "tag": "latest",
       "last_published": "2021-09-16",
-      "pulls": 456829,
+      "pulls": 457106,
       "reference": "docker.io/jupyter/repo2docker:latest",
       "repo": null,
       "reason": null
@@ -237,7 +237,7 @@
       "name": "scipy-notebook",
       "tag": "latest",
       "last_published": "2023-10-20",
-      "pulls": 93615096,
+      "pulls": 93618618,
       "reference": "docker.io/jupyter/scipy-notebook:latest",
       "repo": "jupyter/docker-stacks",
       "reason": "linked from the registry description"
@@ -259,7 +259,7 @@
       "name": "tensorflow-notebook",
       "tag": "latest",
       "last_published": "2023-10-20",
-      "pulls": 75447440,
+      "pulls": 75447843,
       "reference": "docker.io/jupyter/tensorflow-notebook:latest",
       "repo": "jupyter/docker-stacks",
       "reason": "linked from the registry description"
@@ -270,7 +270,7 @@
       "name": "tmpnb",
       "tag": "latest",
       "last_published": "2018-01-24",
-      "pulls": 10751,
+      "pulls": 10752,
       "reference": "docker.io/jupyter/tmpnb:latest",
       "repo": null,
       "reason": null
@@ -281,7 +281,7 @@
       "name": "binderhub-ci-repos_minimal-dockerfile",
       "tag": "latest",
       "last_published": "2025-12-25",
-      "pulls": 36651,
+      "pulls": 36740,
       "reference": "docker.io/jupyterhub/binderhub-ci-repos_minimal-dockerfile:latest",
       "repo": null,
       "reason": null
@@ -292,7 +292,7 @@
       "name": "configurable-http-proxy",
       "tag": "latest",
       "last_published": "2026-10-31",
-      "pulls": 51211482,
+      "pulls": 51212424,
       "reference": "docker.io/jupyterhub/configurable-http-proxy:latest",
       "repo": "jupyterhub/configurable-http-proxy",
       "reason": "named like the image"
@@ -303,7 +303,7 @@
       "name": "jupyterhub",
       "tag": "latest",
       "last_published": "2026-12-07",
-      "pulls": 7522273,
+      "pulls": 7523893,
       "reference": "docker.io/jupyterhub/jupyterhub:latest",
       "repo": "jupyterhub/jupyterhub",
       "reason": "named like the image"
@@ -325,7 +325,7 @@
       "name": "jupyterhub-onbuild",
       "tag": "latest",
       "last_published": "2024-10-21",
-      "pulls": 125088,
+      "pulls": 125662,
       "reference": "docker.io/jupyterhub/jupyterhub-onbuild:latest",
       "repo": null,
       "reason": null
@@ -336,7 +336,7 @@
       "name": "k8s-binderhub",
       "tag": "1.0.0-0.dev.git.4007.heb662535",
       "last_published": "2026-11-23",
-      "pulls": 240745,
+      "pulls": 241009,
       "reference": "docker.io/jupyterhub/k8s-binderhub:1.0.0-0.dev.git.4007.heb662535",
       "repo": "jupyterhub/binderhub",
       "reason": "built by the repo's chartpress file"
@@ -347,7 +347,7 @@
       "name": "k8s-hub",
       "tag": "5.0.0-beta.1",
       "last_published": "2026-12-11",
-      "pulls": 124152286,
+      "pulls": 124153052,
       "reference": "docker.io/jupyterhub/k8s-hub:5.0.0-beta.1",
       "repo": "jupyterhub/zero-to-jupyterhub-k8s",
       "reason": "built by the repo's chartpress file"
@@ -358,7 +358,7 @@
       "name": "k8s-hub-slim",
       "tag": "5.0.0-beta.1",
       "last_published": "2026-12-11",
-      "pulls": 79660,
+      "pulls": 79667,
       "reference": "docker.io/jupyterhub/k8s-hub-slim:5.0.0-beta.1",
       "repo": "jupyterhub/zero-to-jupyterhub-k8s",
       "reason": "built by the repo's chartpress file"
@@ -369,7 +369,7 @@
       "name": "k8s-image-awaiter",
       "tag": "5.0.0-beta.1",
       "last_published": "2026-12-11",
-      "pulls": 1900413,
+      "pulls": 1900779,
       "reference": "docker.io/jupyterhub/k8s-image-awaiter:5.0.0-beta.1",
       "repo": "jupyterhub/zero-to-jupyterhub-k8s",
       "reason": "built by the repo's chartpress file"
@@ -380,7 +380,7 @@
       "name": "k8s-image-cleaner",
       "tag": "0.2.0-n768.h13978ab",
       "last_published": "2021-09-22",
-      "pulls": 187480,
+      "pulls": 187613,
       "reference": "docker.io/jupyterhub/k8s-image-cleaner:0.2.0-n768.h13978ab",
       "repo": null,
       "reason": null
@@ -391,7 +391,7 @@
       "name": "k8s-network-tools",
       "tag": "5.0.0-beta.1",
       "last_published": "2026-12-11",
-      "pulls": 118443132,
+      "pulls": 118444568,
       "reference": "docker.io/jupyterhub/k8s-network-tools:5.0.0-beta.1",
       "repo": "jupyterhub/zero-to-jupyterhub-k8s",
       "reason": "built by the repo's chartpress file"
@@ -413,7 +413,7 @@
       "name": "k8s-pre-puller",
       "tag": "a21cecb",
       "last_published": "2018-02-05",
-      "pulls": 109636,
+      "pulls": 109667,
       "reference": "docker.io/jupyterhub/k8s-pre-puller:a21cecb",
       "repo": null,
       "reason": null
@@ -424,7 +424,7 @@
       "name": "k8s-secret-sync",
       "tag": "5.0.0-beta.1",
       "last_published": "2026-12-11",
-      "pulls": 827448,
+      "pulls": 827716,
       "reference": "docker.io/jupyterhub/k8s-secret-sync:5.0.0-beta.1",
       "repo": "jupyterhub/zero-to-jupyterhub-k8s",
       "reason": "built by the repo's chartpress file"
@@ -435,7 +435,7 @@
       "name": "k8s-singleuser-sample",
       "tag": "5.0.0-beta.1",
       "last_published": "2026-12-11",
-      "pulls": 66586927,
+      "pulls": 66587818,
       "reference": "docker.io/jupyterhub/k8s-singleuser-sample:5.0.0-beta.1",
       "repo": "jupyterhub/zero-to-jupyterhub-k8s",
       "reason": "built by the repo's chartpress file"
@@ -446,7 +446,7 @@
       "name": "mybinder.org-analytics-publisher",
       "tag": "2020.12.4-0.dev.git.7797.hdb1a6996",
       "last_published": "2026-11-14",
-      "pulls": 14896,
+      "pulls": 14897,
       "reference": "docker.io/jupyterhub/mybinder.org-analytics-publisher:2020.12.4-0.dev.git.7797.hdb1a6996",
       "repo": "jupyterhub/mybinder.org-deploy",
       "reason": "built by the repo's chartpress file"
@@ -457,7 +457,7 @@
       "name": "mybinder.org-federation-redirect",
       "tag": "2020.12.4-0.dev.git.7826.h7e710219",
       "last_published": "2026-11-23",
-      "pulls": 13848,
+      "pulls": 13849,
       "reference": "docker.io/jupyterhub/mybinder.org-federation-redirect:2020.12.4-0.dev.git.7826.h7e710219",
       "repo": "jupyterhub/mybinder.org-deploy",
       "reason": "built by the repo's chartpress file"
@@ -468,7 +468,7 @@
       "name": "mybinder.org-minesweeper",
       "tag": "2020.12.4-0.dev.git.7767.h92c4b9f7",
       "last_published": "2026-11-06",
-      "pulls": 19473,
+      "pulls": 19474,
       "reference": "docker.io/jupyterhub/mybinder.org-minesweeper:2020.12.4-0.dev.git.7767.h92c4b9f7",
       "repo": "jupyterhub/mybinder.org-deploy",
       "reason": "built by the repo's chartpress file"
@@ -479,7 +479,7 @@
       "name": "mybinder.org-proxy-patches",
       "tag": "2020.12.4-n489.hb4f9ab6",
       "last_published": "2021-07-02",
-      "pulls": 7737,
+      "pulls": 7742,
       "reference": "docker.io/jupyterhub/mybinder.org-proxy-patches:2020.12.4-n489.hb4f9ab6",
       "repo": null,
       "reason": null
@@ -490,7 +490,7 @@
       "name": "mybinder.org-rsyslog",
       "tag": "2020.12.4-0.dev.git.7606.hffbc9140",
       "last_published": "2026-08-24",
-      "pulls": 1094,
+      "pulls": 1098,
       "reference": "docker.io/jupyterhub/mybinder.org-rsyslog:2020.12.4-0.dev.git.7606.hffbc9140",
       "repo": "jupyterhub/mybinder.org-deploy",
       "reason": "built by the repo's chartpress file"
@@ -501,7 +501,7 @@
       "name": "mybinder.org-tc-init",
       "tag": "2020.12.4-0.dev.git.7606.hffbc9140",
       "last_published": "2026-08-24",
-      "pulls": 16796,
+      "pulls": 16797,
       "reference": "docker.io/jupyterhub/mybinder.org-tc-init:2020.12.4-0.dev.git.7606.hffbc9140",
       "repo": "jupyterhub/mybinder.org-deploy",
       "reason": "built by the repo's chartpress file"
@@ -512,7 +512,7 @@
       "name": "singleuser",
       "tag": "latest",
       "last_published": "2026-12-07",
-      "pulls": 20306542,
+      "pulls": 20306926,
       "reference": "docker.io/jupyterhub/singleuser:latest",
       "repo": null,
       "reason": null
@@ -533,7 +533,7 @@
       "namespace": "jupyter",
       "name": "all-spark-notebook",
       "tag": "latest",
-      "last_published": "2026-12-07",
+      "last_published": "2026-12-14",
       "pulls": null,
       "reference": "quay.io/jupyter/all-spark-notebook:latest",
       "repo": "jupyter/docker-stacks",
@@ -544,7 +544,7 @@
       "namespace": "jupyter",
       "name": "base-notebook",
       "tag": "latest",
-      "last_published": "2026-12-07",
+      "last_published": "2026-12-14",
       "pulls": null,
       "reference": "quay.io/jupyter/base-notebook:latest",
       "repo": "jupyter/docker-stacks",
@@ -555,7 +555,7 @@
       "namespace": "jupyter",
       "name": "datascience-notebook",
       "tag": "latest",
-      "last_published": "2026-12-07",
+      "last_published": "2026-12-14",
       "pulls": null,
       "reference": "quay.io/jupyter/datascience-notebook:latest",
       "repo": "jupyter/docker-stacks",
@@ -566,7 +566,7 @@
       "namespace": "jupyter",
       "name": "docker-stacks-foundation",
       "tag": "latest",
-      "last_published": "2026-12-07",
+      "last_published": "2026-12-14",
       "pulls": null,
       "reference": "quay.io/jupyter/docker-stacks-foundation:latest",
       "repo": "jupyter/docker-stacks",
@@ -577,7 +577,7 @@
       "namespace": "jupyter",
       "name": "julia-notebook",
       "tag": "latest",
-      "last_published": "2026-12-07",
+      "last_published": "2026-12-14",
       "pulls": null,
       "reference": "quay.io/jupyter/julia-notebook:latest",
       "repo": "jupyter/docker-stacks",
@@ -588,7 +588,7 @@
       "namespace": "jupyter",
       "name": "minimal-notebook",
       "tag": "latest",
-      "last_published": "2026-12-07",
+      "last_published": "2026-12-14",
       "pulls": null,
       "reference": "quay.io/jupyter/minimal-notebook:latest",
       "repo": "jupyter/docker-stacks",
@@ -599,7 +599,7 @@
       "namespace": "jupyter",
       "name": "pyspark-notebook",
       "tag": "latest",
-      "last_published": "2026-12-07",
+      "last_published": "2026-12-14",
       "pulls": null,
       "reference": "quay.io/jupyter/pyspark-notebook:latest",
       "repo": "jupyter/docker-stacks",
@@ -610,7 +610,7 @@
       "namespace": "jupyter",
       "name": "pytorch-notebook",
       "tag": "latest",
-      "last_published": "2026-12-07",
+      "last_published": "2026-12-14",
       "pulls": null,
       "reference": "quay.io/jupyter/pytorch-notebook:latest",
       "repo": "jupyter/docker-stacks",
@@ -621,7 +621,7 @@
       "namespace": "jupyter",
       "name": "r-notebook",
       "tag": "latest",
-      "last_published": "2026-12-07",
+      "last_published": "2026-12-14",
       "pulls": null,
       "reference": "quay.io/jupyter/r-notebook:latest",
       "repo": "jupyter/docker-stacks",
@@ -632,7 +632,7 @@
       "namespace": "jupyter",
       "name": "scipy-notebook",
       "tag": "latest",
-      "last_published": "2026-12-07",
+      "last_published": "2026-12-14",
       "pulls": null,
       "reference": "quay.io/jupyter/scipy-notebook:latest",
       "repo": "jupyter/docker-stacks",
@@ -643,7 +643,7 @@
       "namespace": "jupyter",
       "name": "tensorflow-notebook",
       "tag": "latest",
-      "last_published": "2026-12-07",
+      "last_published": "2026-12-14",
       "pulls": null,
       "reference": "quay.io/jupyter/tensorflow-notebook:latest",
       "repo": "jupyter/docker-stacks",

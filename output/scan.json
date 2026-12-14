@@ -7401,8 +7401,8 @@
     "security_policy": null
   },
   "jupyter/docker-stacks": {
-    "head": "8bf993244e0e1c72bd3394fffcd1bcf24d43f420",
-    "last_commit": "2026-12-06",
+    "head": "209606bcdfe256d5425b624fe40e4b52e0fdef7a",
+    "last_commit": "2026-12-13",
     "n_files": 312,
     "file_types": {
       "other": 59,
@@ -7445,10 +7445,10 @@
       "anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56",
       "cargo-bins/cargo-binstall@4d49f1d1ac88532b821c23d8f99c7ead3753d536",
       "christian-korneck/update-container-description-action@d36005551adeaba9698d8d67a296bd16fa91f8e8",
-      "github/codeql-action@915412ff23e8b7659517e607487dbeae018f2934",
+      "github/codeql-action@819595899d1cfe1cc8699600736abce75d59edb3",
       "ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5",
       "sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab",
-      "stefanzweifel/git-auto-commit-action@d0b01107b5db882071f96de5dd4b54961ea93f4c"
+      "stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6"
     ],
     "images": [],
     "build_requires": [],
@@ -9457,7 +9457,7 @@
     "security_policy": null
   },
   "jupyter/security-inventory": {
-    "head": "bc7356eff827ea3ed395384c38ef8db79104d0af",
+    "head": "8cb40241deb28842ef399d686a68451f4a3a3409",
     "last_commit": "2026-12-13",
     "n_files": 73,
     "file_types": {
@@ -13694,7 +13694,7 @@
     "security_policy": null
   },
   "jupyterhub/mybinder.org-deploy": {
-    "head": "0c05b5287d6ed0572eed18c7aba72428f39f328c",
+    "head": "a045ecabfd89cfd13b57742ab807d1a0a8b9942b",
     "last_commit": "2026-12-13",
     "n_files": 315,
     "file_types": {
@@ -14259,8 +14259,8 @@
     "security_policy": null
   },
   "jupyterhub/repo2docker": {
-    "head": "d7d040576ce5da13a486ff04514e46d94e2c762b",
-    "last_commit": "2026-12-12",
+    "head": "7439d4c73d770f6d0e8731247945d68220658cb3",
+    "last_commit": "2026-12-13",
     "n_files": 383,
     "file_types": {
       "config": 73,
