@@ -1389,11 +1389,11 @@
     }
   },
   "ipython/comm": {
-    "head": "ba1c862a4cdb28d2aebc9b77c3b9616dbcffc44c",
-    "last_commit": "2026-09-02",
-    "n_files": 17,
+    "head": "1e1cbc1178b7272a14e38d4993395555d7ee7c07",
+    "last_commit": "2026-12-14",
+    "n_files": 18,
     "file_types": {
-      "config": 8,
+      "config": 9,
       "other": 3,
       "docs": 3,
       "code": 3
@@ -1408,7 +1408,7 @@
       }
     ],
     "workflows": {
-      "count": 5,
+      "count": 6,
       "triggers": [
         "pull_request",
         "push",
@@ -1426,17 +1426,25 @@
       "tested_python": "3.13"
     },
     "uses": [
-      "actions/checkout@v5",
-      "actions/create-github-app-token@v2",
-      "jupyter-server/jupyter_releaser@v2",
-      "jupyterlab/maintainer-tools@v1",
-      "re-actors/alls-green@release/v1"
+      "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+      "actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+      "actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349",
+      "jupyter-server/jupyter_releaser@0af753d500ad508b30928ae9db05290c15579dc0",
+      "jupyterlab/maintainer-tools@671111fac0b243881046be79ceaec7f7072f7089",
+      "re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35",
+      "zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1"
     ],
     "images": [],
     "build_requires": [
       "hatchling"
     ],
     "mentions": {
+      "zizmor": [
+        ".github/workflows/zizmor.yml"
+      ],
+      "zizmor-action": [
+        ".github/workflows/zizmor.yml"
+      ],
       "pre-commit": [
         ".pre-commit-config.yaml"
       ]
@@ -1935,8 +1943,8 @@
     "security_policy": null
   },
   "ipython/traitlets": {
-    "head": "1df570e9b4d3432a33f42698f62f924bab0eaff3",
-    "last_commit": "2026-12-09",
+    "head": "67e52d19cf1203515b0c15ac9adbcf25d4d182b8",
+    "last_commit": "2026-12-14",
     "n_files": 94,
     "file_types": {
       "other": 6,
@@ -2995,13 +3003,13 @@
     "security_policy": null
   },
   "jupyter-book/myst-theme": {
-    "head": "18aacd2870444007ac198f3f7df7c3181c6c6ab6",
-    "last_commit": "2026-12-12",
-    "n_files": 485,
+    "head": "44cadfb45fa939b82e430a699d956fd7956e5ef0",
+    "last_commit": "2026-12-14",
+    "n_files": 487,
     "file_types": {
-      "docs": 83,
+      "docs": 84,
       "config": 70,
-      "code": 276,
+      "code": 277,
       "other": 18,
       "media": 4,
       "data": 2,
@@ -4157,8 +4165,8 @@
     "security_policy": null
   },
   "jupyter-server/fps": {
-    "head": "ee24271002fb1039c22f1a50ffc92ca066c598ae",
-    "last_commit": "2026-11-21",
+    "head": "24b753fcadd3eff466001e6576453930830b5320",
+    "last_commit": "2026-12-14",
     "n_files": 39,
     "file_types": {
       "config": 8,
@@ -6845,8 +6853,8 @@
     "security_policy": null
   },
   "jupyter-xeus/xeus-zmq": {
-    "head": "d1e96c4282793592e5bf1f9a068bdad60b44bd71",
-    "last_commit": "2026-12-10",
+    "head": "705e461fe1ec19b33148fccb65b111576cfc2aaa",
+    "last_commit": "2026-12-14",
     "n_files": 114,
     "file_types": {
       "config": 9,
@@ -7401,8 +7409,8 @@
     "security_policy": null
   },
   "jupyter/docker-stacks": {
-    "head": "209606bcdfe256d5425b624fe40e4b52e0fdef7a",
-    "last_commit": "2026-12-13",
+    "head": "96f61c4e4d818bbf5692bcd2dd95a507599ed394",
+    "last_commit": "2026-12-15",
     "n_files": 312,
     "file_types": {
       "other": 59,
@@ -9012,8 +9020,8 @@
     "security_policy": null
   },
   "jupyter/notebook": {
-    "head": "1992b5c1f41f00c188bd306ad97a88ad87ee605d",
-    "last_commit": "2026-12-10",
+    "head": "0807fcd48a64d9ea712fd0db7e8dfbf40239bc66",
+    "last_commit": "2026-12-14",
     "n_files": 387,
     "file_types": {
       "config": 88,
@@ -9457,8 +9465,8 @@
     "security_policy": null
   },
   "jupyter/security-inventory": {
-    "head": "8cb40241deb28842ef399d686a68451f4a3a3409",
-    "last_commit": "2026-12-13",
+    "head": "94f9cd7138d98e2d8fccc1ebcbf81914dcea862e",
+    "last_commit": "2026-12-14",
     "n_files": 73,
     "file_types": {
       "config": 17,
@@ -9800,8 +9808,8 @@
     "security_policy": null
   },
   "jupyter/try-jupyter": {
-    "head": "9649b3d6a1270c2d4269acf61f666341c3ea125d",
-    "last_commit": "2026-12-10",
+    "head": "3f0c5c25729beeed2628bf5b0c6f6d79b444126c",
+    "last_commit": "2026-12-14",
     "n_files": 40,
     "file_types": {
       "other": 4,
@@ -12944,17 +12952,17 @@
     "security_policy": null
   },
   "jupyterhub/jupyterhub": {
-    "head": "13ccd64dc9844de1d1bac8a29901124f5785a6d0",
-    "last_commit": "2026-12-12",
-    "n_files": 431,
+    "head": "bb48fd3ae2d80dfe7abadf9e9d98fd3e77627c16",
+    "last_commit": "2026-12-14",
+    "n_files": 440,
     "file_types": {
       "other": 18,
-      "config": 25,
-      "docs": 112,
-      "code": 204,
+      "config": 27,
+      "docs": 113,
+      "code": 209,
       "web": 33,
       "media": 37,
-      "notebook": 2
+      "notebook": 3
     },
     "packages": [
       {
@@ -13694,8 +13702,8 @@
     "security_policy": null
   },
   "jupyterhub/mybinder.org-deploy": {
-    "head": "a045ecabfd89cfd13b57742ab807d1a0a8b9942b",
-    "last_commit": "2026-12-13",
+    "head": "4ed962558bf59980a9247a1ea3d52591fb70dc2c",
+    "last_commit": "2026-12-14",
     "n_files": 315,
     "file_types": {
       "other": 42,
@@ -16615,14 +16623,14 @@
     "security_policy": null
   },
   "jupyterlab/jupyterlab": {
-    "head": "4dadf0666c0e56042a2447050f76c224809d876c",
-    "last_commit": "2026-12-12",
-    "n_files": 3160,
+    "head": "990c2add91eb8810bd0dd267a01eb8648fb719cd",
+    "last_commit": "2026-12-14",
+    "n_files": 3162,
     "file_types": {
-      "config": 610,
+      "config": 611,
       "other": 24,
       "docs": 186,
-      "code": 1426,
+      "code": 1427,
       "web": 259,
       "media": 620,
       "notebook": 35
@@ -19626,8 +19634,8 @@
     "security_policy": null
   },
   "jupyterlite/jupyterlite": {
-    "head": "956af7009cab6e40291a41d105742a1cfc4bc16e",
-    "last_commit": "2026-12-11",
+    "head": "116cff18142651c43720642732fbf088bf45d587",
+    "last_commit": "2026-12-14",
     "n_files": 510,
     "file_types": {
       "config": 93,

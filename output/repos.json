@@ -1,5 +1,5 @@
 {
-  "fetched_on": "2026-12-14",
+  "fetched_on": "2026-12-15",
   "orgs": [
     "binder-examples",
     "binderhub-ci-repos",
@@ -3207,7 +3207,7 @@
       "description": "An extension to add a chat panel to JupyterLab",
       "is_fork": false,
       "owner": "Jupyter Frontends",
-      "ci": "failure"
+      "ci": "success"
     },
     {
       "full_name": "jupyterlab/jupyter-collaboration",
