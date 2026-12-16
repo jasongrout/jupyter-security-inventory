@@ -21,7 +21,7 @@ Eight scripts run in order (they depend on each other):
 |---|---|---|
 | 1. Inventory | Lists the public, non-archived repositories of each organization, with the CI status of their default branch. Archived ones are only listed for their PyPI packages | GitHub |
 | 2. Scan | Clones each repository and reads its workflows, actions, package manifests, chartpress files, pre-commit config, README and SECURITY.md | GitHub |
-| 3. Packages | Matches PyPI and npm packages to repositories, with downloads, dependents, the date of the last release, how the latest release was published and the Python versions it allows | PyPI, npm, pypistats.org, deps.dev |
+| 3. Packages | Matches PyPI and npm packages to repositories, with downloads, dependents, the date of the last release, how the latest release was published and the Python versions it allows. Also writes `output/releases.csv`, the releases of the last 90 days | PyPI, npm, pypistats.org, deps.dev |
 | 4. Images | Lists the images published on Docker Hub and Quay and matches them to repositories. Also writes `output/images.txt`, one image per line | Docker Hub, Quay |
 | 5. Labels | Decides each repository's kind, the live service it deploys and whether it's a security boundary, and why | LLM |
 | 6. Merge | Puts it all together and works out which repositories run each other's code | |

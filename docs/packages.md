@@ -13,4 +13,5 @@
 
 packages/pypi
 packages/npm
+packages/releases
 ```

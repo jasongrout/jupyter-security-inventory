@@ -237,3 +237,23 @@ def test_pypi_publishing_puts_a_token_before_the_tool_that_publishes():
     assert insights.pypi_publishing({"secrets": ["pypi_password"], "publishes": ["pypi"]}) == "token"
     assert insights.pypi_publishing({"secrets": ["NPM_TOKEN"], "publishes": ["jupyter_releaser"]}) == "releaser"
     assert insights.pypi_publishing({}) is None
+
+
+def test_a_release_is_major_minor_or_patch_by_semver():
+    cases = {
+        "2.0.0": "major",
+        "0.9.0": "major",  # before 1.0, a new minor version may break things
+        "4.3": "minor",
+        "4.3.1": "patch",
+        "0.9.1": "patch",
+        "1.2.0.post1": "patch",
+        "4.0.0rc1": "pre-release",
+        "1.1.0.dev0": "pre-release",
+        "7.7.0-beta.1": "pre-release",
+    }
+    assert {version: insights.semver_change(version) for version in cases} == cases
+
+
+def test_release_notes_from_a_package_never_become_markdown():
+    assert insights.notes_link("javascript:alert(1)") == ""
+    assert insights.notes_link("https://x.org/a)b c") == "[changelog](https://x.org/a%29b%20c)"

@@ -68,3 +68,15 @@ def test_npm_bulk_downloads_asks_128_names_at_a_time(monkeypatch):
 def test_each_download_count_is_fetched_again_once_a_week():
     previous = {"accepted": [{"system": "PYPI", "name": "traitlets", "downloads_last_month": 5}]}
     assert sum(bool(packages.reused_downloads(previous, day)) for day in range(7)) == 6
+
+
+def test_release_notes_are_the_tag_of_the_version_in_any_usual_form():
+    def notes(name, version, tags):
+        return packages.notes_url("o/r", name, version, tags, "https://changelog")
+
+    assert notes("jupyterlab", "4.7.0", ["v4.6.0", "v4.7.0"]) == "https://github.com/o/r/releases/tag/v4.7.0"
+    assert notes("@jupyterlab/services", "7.7.0", ["@jupyterlab/services@7.7.0"]).endswith(
+        "/tag/%40jupyterlab%2Fservices%407.7.0"
+    )
+    assert notes("jupyter_server", "2.1.0", ["jupyter-server-v2.1.0"]).endswith("/tag/jupyter-server-v2.1.0")
+    assert notes("jupyterlab", "4.7.0", ["v4.7.0rc1"]) == "https://changelog"  # no tag: the package's changelog

@@ -8,17 +8,21 @@ shallowest folder (deeper copies are usually stubs or vendored).
 Downloads: pypistats.org (last 30 days) and api.npmjs.org (last month).
 Dependents and last published date: deps.dev (see deps_dev).
 How the latest release was published, and the Python versions it allows: PyPI and npm (see publishing).
+Releases of the last RECENT_DAYS days: deps.dev, with release notes from git tags or PyPI (see recent_releases).
 
-Usage: python scripts/3_packages.py [--all-downloads]    Output: output/packages.json
+Usage: python scripts/3_packages.py [--all-downloads]    Output: output/packages.json, output/releases.csv
 --all-downloads fetches every download count, instead of reusing most of the last run's.
 """
 
 import argparse
+import csv
+import os
 import re
+import subprocess
 import time
 import zlib
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date
+from datetime import date, timedelta
 from pathlib import PurePosixPath
 
 from common import OUTPUT, Progress, fetch_json, github_repos_in, load_json, pep503, quote, retries, save_json
@@ -117,6 +121,10 @@ def npm_bulk_downloads(names: list[str]) -> dict[str, int | None]:
     return counts
 
 
+def deps_dev_package(system: str, name: str) -> str:
+    return f"systems/{system.lower()}/packages/{quote(pep503(name) if system == 'PYPI' else name)}"
+
+
 def deps_dev(system: str, name: str) -> dict:
     """What deps.dev knows about a package: how many packages depend on it, when it was last published, and when its
     default version (the one installed when no version is asked for) was published.
@@ -124,7 +132,7 @@ def deps_dev(system: str, name: str) -> dict:
     dependents is the largest count over its default and 12 newest versions. All are None if deps.dev does not
     know the package.
     """
-    package = f"systems/{system.lower()}/packages/{quote(pep503(name) if system == 'PYPI' else name)}"
+    package = deps_dev_package(system, name)
     info = fetch_json(f"https://api.deps.dev/v3/{package}")
     if info is None:
         return {"dependents": None, "last_published": None, "latest_published": None}
@@ -166,6 +174,62 @@ def publishing(system: str, name: str) -> dict:
         "deprecated": bool(body.get("deprecated")),  # npm's "archived", set version by version
         "trusted_publishing": bool((body.get("_npmUser") or {}).get("trustedPublisher")),
     }
+
+
+RECENT_DAYS = 90
+RELEASES_HEADER = ["date", "system", "package", "version", "repo", "notes"]
+
+
+def git_tags(full_name: str) -> list[str]:
+    """The tags of a GitHub repo. git needs no API token and has no rate limit."""
+    command = ["git", "ls-remote", "--tags", "--refs", f"https://github.com/{full_name}"]
+    # A repo that is gone makes git ask for a password; the prompt is off, so it fails and has no tags.
+    listing = subprocess.run(command, capture_output=True, text=True, env=os.environ | {"GIT_TERMINAL_PROMPT": "0"})
+    return [line.split("refs/tags/", 1)[1] for line in listing.stdout.splitlines()]
+
+
+def changelog_url(system: str, name: str) -> str | None:
+    """The link a PyPI project gives to its changelog or release notes, if any. npm has no such field."""
+    if system != "PYPI":
+        return None
+    urls = ((fetch_json(f"https://pypi.org/pypi/{quote(name)}/json") or {}).get("info") or {}).get("project_urls")
+    for label, url in (urls or {}).items():
+        if re.search(r"change|release|history|news|what.?s.?new", label, re.I):
+            return url
+    return None
+
+
+def notes_url(full_name: str, name: str, version: str, tags: list[str], changelog: str | None) -> str | None:
+    """Where to read about a release: the GitHub release of the tag named after the version, as a monorepo or a single
+    package names it, or else the changelog the package links to."""
+    wanted = {version, f"v{version}"}
+    for prefix in {name, pep503(name), name.split("/")[-1]}:
+        wanted |= {f"{prefix}@{version}", f"{prefix}@v{version}", f"{prefix}-{version}", f"{prefix}-v{version}"}
+    wanted = {tag.lower() for tag in wanted}
+    for tag in tags:
+        if tag.lower() in wanted:
+            return f"https://github.com/{full_name}/releases/tag/{quote(tag)}"
+    return changelog
+
+
+def recent_releases(packages: list[dict], since: str) -> list[list]:
+    """A row per version published on or after `since`, newest first."""
+    found = []
+    for package in packages:
+        system, name = package["system"], package["name"]
+        info = fetch_json(f"https://api.deps.dev/v3/{deps_dev_package(system, name)}") or {}
+        for version in info.get("versions", []):
+            day = (version.get("publishedAt") or "")[:10]
+            if day >= since:
+                found.append([day, system, name, version["versionKey"]["version"], package["repo"]])
+    with ThreadPoolExecutor(8) as pool:
+        repos = sorted({row[4] for row in found})
+        tags = dict(zip(repos, pool.map(git_tags, repos)))
+    changelogs = {(system, name): changelog_url(system, name) for _, system, name, _, _ in found}
+    for row in found:
+        _, system, name, version, repo = row
+        row.append(notes_url(repo, name, version, tags[repo], changelogs[system, name]) or "")
+    return sorted(found, key=lambda row: (row[0], row[1], row[2], row[3]), reverse=True)
 
 
 def find_candidates(repos: dict, scan: dict) -> dict:
@@ -288,6 +352,9 @@ def main():
 
     archived = archived_repo_packages([repo["full_name"] for repo in inventory["archived_repos"]], reused)
     save_json(OUTPUT / "packages.json", {"accepted": packages, "rejected": rejected, "archived_repos": archived})
+    releases = recent_releases(packages, (date.today() - timedelta(days=RECENT_DAYS)).isoformat())
+    with open(OUTPUT / "releases.csv", "w", newline="", encoding="utf-8") as file:
+        csv.writer(file, lineterminator="\n").writerows([RELEASES_HEADER, *releases])
     n_repos = len({p["repo"] for p in packages})
     print(f"{len(packages)} packages from {n_repos} repos; {len(rejected)} candidates rejected")
 

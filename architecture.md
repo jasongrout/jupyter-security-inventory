@@ -24,7 +24,7 @@ scripts/1..8  ──►  output/*.json, *.csv, *.txt  ──►  docs/insights.p
 |---|---|---|---|
 | 1 | `1_inventory.py` | `ORGS`, GitHub | `repos.json` |
 | 2 | `2_scan_repos.py` | `repos.json`, GitHub clones and API | `scan.json` |
-| 3 | `3_packages.py` | `repos.json`, `scan.json`, PyPI, npm, pypistats, deps.dev | `packages.json` |
+| 3 | `3_packages.py` | `repos.json`, `scan.json`, PyPI, npm, pypistats, deps.dev, git tags | `packages.json`, `releases.csv` |
 | 4 | `4_images.py` | `NAMESPACES`, `repos.json`, `scan.json`, Docker Hub, Quay | `images.json`, `images.txt` |
 | 5 | `5_classify.py` | `repos.json`, `scan.json`, `packages.json`, clones, LLM | `classification.json` |
 | 6 | `6_build_dataset.py` | steps 1 to 5 | `jupyter_repos.json` |
@@ -66,6 +66,7 @@ All in `output/`. Repos are named `org/repo`.
 | `scan.json` | `{repo: facts from step 2}`. |
 | `packages.json` | `accepted`: system (PYPI or NPM), name, repo, reason, downloads_last_month, dependents, last_published, and for the latest release (the default version): latest_published, and `attested` and `requires_python` (PyPI) or `trusted_publishing` (npm). `rejected`: candidates that were not confirmed. |
 | `images.json` | `images`: registry, namespace, name, tag, last_published, pulls (all time), reference, repo, reason. |
+| `releases.csv` | A row per version published in the last 90 days: date, system, package, version, repo, and its release notes: the GitHub page of the tag named after the version, or else the changelog the package names on PyPI. |
 | `images.txt` | One image reference per line. |
 | `classification.json` | `{repo: kind, security_boundary, deploys_live_service, rationale, model}`. Written by an LLM. |
 | `jupyter_repos.json` | The repo from step 1, plus its packages, images, content, `used_by` and classification. |
@@ -113,7 +114,7 @@ to `docs/owners/`, and a page per topic to `docs/topics/`. These folders are gen
 | Owners (`owners.md`) | One page per owner, the team that a repo's Owner custom property names: the sections of an organization page, for the repos it owns | `jupyter_repos.json`, `images.json`, `repos.csv` |
 | Organizations (`orgs.md`) | One page per organization that has a repo: its topics, repos, packages (PyPI, npm) and images, and one page per repo below it. Empty tables and sections are left out | `jupyter_repos.json`, `images.json` |
 | Security topics (`topics.md`) | The home page's table of topics, and a page per topic: a table by owner and one by organization, the repos, most downloaded first, and the days the numbers changed | `topics.json`, `topics_history.json` |
-| Published packages (`packages.md`) | A summary table, then a page with one table for PyPI and one for npm (the home page's tables) | `jupyter_repos.json` |
+| Published packages (`packages.md`) | A summary table, then a page with one table for PyPI and one for npm (the home page's tables), and a page of recent releases | `jupyter_repos.json`, `releases.csv` |
 | Container images (`images.md`) | One table of images (the home page's table) | `images.json` |
 | About (`about.md`) | The README | `README.md` |
 

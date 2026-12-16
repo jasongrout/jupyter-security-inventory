@@ -42,6 +42,7 @@ REGISTRIES = {"PYPI": "PyPI", "NPM": "npm"}
 # These tables are not tinted by kind: that is for repo tables.
 PACKAGE_HEADER = ["package", "organization", "repository", "downloads/month", "dependents", "last published"]
 IMAGE_HEADER = ["image", "registry", "tag", "organization", "repository", "all-time pulls", "last published"]
+RELEASE_HEADER = ["date", "package", "version", "change", "registry", "release notes"]
 STATUSES = ["done", "partial", "missing", "n/a"]  # as in scripts/topics/
 NOT_APPLICABLE = "n/a"
 TOPICS_NOTE = (
@@ -341,6 +342,8 @@ class Data:
         self.history = load("topics_history.json")  # day -> topic -> status -> number of repos
         with open(OUTPUT / "repos.csv", encoding="utf-8") as file:
             self.table = list(csv.DictReader(file))
+        with open(OUTPUT / "releases.csv", encoding="utf-8") as file:
+            self.releases = list(csv.DictReader(file))
         self.jupyter = {org.lower() for org in self.orgs}
 
     def users(self, name: str) -> set:
@@ -470,6 +473,55 @@ def package_summary(data: Data) -> Table:
         )
     header = ["registry", "packages", "repositories", "organizations", "most downloaded", "downloads/month"]
     return Table(header, rows, cells)
+
+
+def semver_change(version: str) -> str:
+    """What a release is by semver: major, minor, patch or pre-release. Before 1.0, a new minor version is a major
+    release: 0.9.0 may break what 0.8 did."""
+    match = re.match(r"v?(\d+)(?:\.(\d+))?(?:\.(\d+))?(.*)", version)
+    if not match:
+        return ""
+    major, minor, patch = (int(part or 0) for part in match.groups()[:3])
+    rest = match[4]
+    # npm puts pre-releases after a hyphen (1.0.0-rc.1), PyPI right after the number (1.0.0rc1, 1.0.0.dev0)
+    if rest.startswith("-") or re.match(r"[._]?(a|b|c|rc|alpha|beta|pre|preview|dev)", rest, re.I):
+        return "pre-release"
+    if patch or rest:  # rest: a post release (1.2.0.post1) or a fourth number
+        return "patch"
+    return "minor" if major and minor else "major"
+
+
+def version_url(system: str, name: str, version: str) -> str:
+    if system == "PYPI":
+        return f"https://pypi.org/project/{quote(name, safe='')}/{quote(version, safe='')}/"
+    return f"https://www.npmjs.com/package/{quote(name, safe='@/')}/v/{quote(version, safe='')}"
+
+
+def notes_link(url: str) -> str:
+    """A link to release notes: a GitHub tag, whose page shows its release, or the changelog a package names."""
+    if not url.startswith(("https://", "http://")):  # the changelog link comes from the package's own metadata
+        return ""
+    text = "GitHub" if url.startswith("https://github.com/") and "/releases/tag/" in url else "changelog"
+    return f"[{text}]({quote(url, safe=":/?#&=%@+~,;!$*'")})"
+
+
+def release_table(releases: list[dict]) -> Table:
+    """The recent releases, newest first, as step 3 wrote them."""
+    rows, cells = [], []
+    for r in releases:
+        system, name, version = r["system"], r["package"], r["version"]
+        rows.append([r["date"], name, version, semver_change(version), REGISTRIES[system], r["notes"]])
+        cells.append(
+            [
+                date(r["date"]),
+                package(f"{system}:{name}"),
+                f"[{plain(version)}]({version_url(system, name, version)})",
+                rows[-1][3],
+                REGISTRIES[system],
+                notes_link(r["notes"]),
+            ]
+        )
+    return Table(RELEASE_HEADER, rows, cells)
 
 
 def image_path(image: dict) -> str:
@@ -1155,5 +1207,6 @@ def build() -> dict:
 
     # Published packages: a summary of the registries
     package_summary(data).write("packages")
+    release_table(data.releases).write("releases")
 
     return {"downloads_note": DOWNLOADS_NOTE, "images_note": IMAGES_NOTE}
