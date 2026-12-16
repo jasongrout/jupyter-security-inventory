@@ -3003,13 +3003,13 @@
     "security_policy": null
   },
   "jupyter-book/myst-theme": {
-    "head": "44cadfb45fa939b82e430a699d956fd7956e5ef0",
-    "last_commit": "2026-12-14",
-    "n_files": 487,
+    "head": "649f75d9149fcf0395254ad42592081116051e82",
+    "last_commit": "2026-12-15",
+    "n_files": 489,
     "file_types": {
-      "docs": 84,
+      "docs": 85,
       "config": 70,
-      "code": 277,
+      "code": 278,
       "other": 18,
       "media": 4,
       "data": 2,
@@ -4165,8 +4165,8 @@
     "security_policy": null
   },
   "jupyter-server/fps": {
-    "head": "24b753fcadd3eff466001e6576453930830b5320",
-    "last_commit": "2026-12-14",
+    "head": "b3da1520bdcc9caa9848fbadb978ea1fdfca50e3",
+    "last_commit": "2026-12-15",
     "n_files": 39,
     "file_types": {
       "config": 8,
@@ -4287,14 +4287,14 @@
     "security_policy": null
   },
   "jupyter-server/jupyter-resource-usage": {
-    "head": "793dafbc08ec05e321eddc23d300d89690f5cb2e",
-    "last_commit": "2026-11-20",
-    "n_files": 77,
+    "head": "5153a3761e2da0769af0ec12def05031a87477a0",
+    "last_commit": "2026-12-15",
+    "n_files": 78,
     "file_types": {
       "other": 5,
       "config": 23,
       "docs": 4,
-      "code": 34,
+      "code": 35,
       "media": 9,
       "web": 2
     },
@@ -4725,8 +4725,8 @@
     "security_policy": null
   },
   "jupyter-server/jupyter_ydoc": {
-    "head": "7969ea4af3c992e7c0cc625df5f1a9e027dd8fff",
-    "last_commit": "2026-11-27",
+    "head": "50fd7eaae4d7992068f2b02016144e54a8aa7adb",
+    "last_commit": "2026-12-15",
     "n_files": 76,
     "file_types": {
       "config": 22,
@@ -4802,8 +4802,8 @@
     "security_policy": null
   },
   "jupyter-server/jupyverse": {
-    "head": "4d8ee287025a0fff3458f6df8fb89f93bbfa7fc6",
-    "last_commit": "2026-11-24",
+    "head": "289f3d7b8157b0709c72219b3ca64d86b154917f",
+    "last_commit": "2026-12-15",
     "n_files": 401,
     "file_types": {
       "config": 53,
@@ -6466,12 +6466,12 @@
     "security_policy": null
   },
   "jupyter-xeus/xeus-lua": {
-    "head": "c3ec4aeb5766ecba259137ac900be162166fe72f",
-    "last_commit": "2026-12-11",
-    "n_files": 74,
+    "head": "9970dfbdc278a1b186dc5bdcb5064e5ab79609f5",
+    "last_commit": "2026-12-15",
+    "n_files": 75,
     "file_types": {
       "docs": 8,
-      "config": 10,
+      "config": 11,
       "other": 5,
       "media": 19,
       "code": 25,
@@ -6480,10 +6480,11 @@
     },
     "packages": [],
     "workflows": {
-      "count": 1,
+      "count": 2,
       "triggers": [
         "pull_request",
-        "push"
+        "push",
+        "workflow_dispatch"
       ],
       "secrets": [],
       "publishes": [
@@ -6587,15 +6588,15 @@
     "security_policy": null
   },
   "jupyter-xeus/xeus-python": {
-    "head": "4e6428ad75d0ab16545de20f93f84c1e4843bc84",
-    "last_commit": "2026-12-04",
-    "n_files": 103,
+    "head": "f8b11f535100f150f403a7828a957b429a75d697",
+    "last_commit": "2026-12-15",
+    "n_files": 101,
     "file_types": {
       "config": 14,
       "other": 2,
       "docs": 12,
       "media": 24,
-      "code": 47,
+      "code": 45,
       "notebook": 3,
       "web": 1
     },
@@ -6617,6 +6618,7 @@
     "uses": [
       "actions/checkout@v5",
       "actions/deploy-pages@v4",
+      "actions/upload-artifact@v4",
       "actions/upload-pages-artifact@v4",
       "mamba-org/setup-micromamba@v2"
     ],
@@ -6732,15 +6734,15 @@
     "security_policy": null
   },
   "jupyter-xeus/xeus-r": {
-    "head": "fb9f4850f37807c76ccfa6cb75672299a1508b09",
-    "last_commit": "2026-12-12",
-    "n_files": 165,
+    "head": "1ad2ac63e87a74912d727a6c8b787b520e2aa8df",
+    "last_commit": "2026-12-15",
+    "n_files": 155,
     "file_types": {
-      "docs": 16,
+      "docs": 12,
       "config": 14,
-      "other": 23,
+      "other": 7,
       "media": 8,
-      "code": 101,
+      "code": 111,
       "web": 1,
       "notebook": 2
     },
@@ -6765,13 +6767,12 @@
       "actions/deploy-pages@v5",
       "actions/upload-pages-artifact@v5",
       "posit-dev/setup-air@v1",
-      "prefix-dev/setup-pixi@v0.11.3",
-      "r-lib/actions@v2"
+      "prefix-dev/setup-pixi@v0.11.3"
     ],
     "images": [],
     "build_requires": [],
     "mentions": {},
-    "readme": "# ![xeus-r](docs/source/xeus-logo.svg)\n\n[![Build Status](https://github.com/jupyter-xeus/xeus-r/actions/workflows/main.yml/badge.svg)](https://github.com/jupyter-xeus/xeus-r/actions/workflows/main.yml)\n[![Documentation Status](http://readthedocs.org/projects/xeus-r/badge/?version=latest)](https://xeus-r.readthedocs.io/en/latest/?badge=latest)\n[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/jupyter-xeus/xeus-r/main?urlpath=/lab/tree/notebooks/xeus-r.ipynb)\n[![lite-badge](https://jupyterlite.rtfd.io/en/latest/_static/badge.svg)](https://jupyter-xeus.github.io/xeus-r/)\n[![R-CMD-check](https://github.com/jupyter-xeus/xeus-r/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/jupyter-xeus/xeus-r/actions/workflows/R-CMD-check.yaml)\n[![Zulip](https://img.shields.io/badge/social_chat-zulip-blue.svg)](https://jupyter.zulipchat.com/#narrow/channel/539737-Jupyter-Kernels)\n\n`xeus-r` is a Jupyter kernel for the R programming language.\n\n## Install with Pixi\n\n[Install Pixi](https://pixi.sh/latest/installation/), then run these commands\nfrom the directory where you want to keep your notebooks:\n\n```bash\npixi init --channel conda-forge xeus-r-notebooks\ncd xeus-r-notebooks\npixi add xeus-r jupyterlab\npixi run jupyter lab\n```\n\n## Install with mamba\n\nxeus-r is packaged on conda-forge for Linux, macOS and Windows. Create an\nenvironment with xeus-r and JupyterLab, then start JupyterLab:\n\n```bash\nmamba create -n xeus-r -c conda-forge xeus-r jupyterlab\nmamba activate xeus-r\njupyter lab\n```\n\n`conda` accepts the same commands.\n\n## Use xeus-r\n\nCreate a notebook and select the xr kernel, which is listed with your R\nversion, for example **R 4.5 (xr)**. To try xeus-r without a\nlocal install, open [JupyterLite](https://jupyter-xeus.github.io/xeus-r/)\nor use the Binder badge above.\n\n## Develop with Pixi\n\nRun these commands from the root of your xeus-r checkout, on Linux or\nmacOS. Pixi installs the environments each command needs from\n`pixi.lock` the first time.\n\n| Command | What it does |\n| --- | --- |\n| `pixi run build` | Build the kernel and install it in the Pixi environment. |\n| `pixi run test` | Run all the native tests: C++, kernel and hera. |\n| `pixi run lab` | Open the [manual-testing notebook](notebooks/manual-testing.ipynb) in JupyterLab with the kernel you built. |\n| `pixi run validate` | Test hera, then build and test the native and WebAssembly kernels. Add `--native`, `--wasm` or `--hera` to check one of them. |\n| `pixi run format` | F",
+    "readme": "# ![xeus-r](docs/source/xeus-logo.svg)\n\n[![Build Status](https://github.com/jupyter-xeus/xeus-r/actions/workflows/main.yml/badge.svg)](https://github.com/jupyter-xeus/xeus-r/actions/workflows/main.yml)\n[![Documentation Status](http://readthedocs.org/projects/xeus-r/badge/?version=latest)](https://xeus-r.readthedocs.io/en/latest/?badge=latest)\n[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/jupyter-xeus/xeus-r/main?urlpath=/lab/tree/notebooks/xeus-r.ipynb)\n[![lite-badge](https://jupyterlite.rtfd.io/en/latest/_static/badge.svg)](https://jupyter-xeus.github.io/xeus-r/)\n[![Zulip](https://img.shields.io/badge/social_chat-zulip-blue.svg)](https://jupyter.zulipchat.com/#narrow/channel/539737-Jupyter-Kernels)\n\n`xeus-r` is a Jupyter kernel for the R programming language.\n\n## Install with Pixi\n\n[Install Pixi](https://pixi.sh/latest/installation/), then run these commands\nfrom the directory where you want to keep your notebooks:\n\n```bash\npixi init --channel conda-forge xeus-r-notebooks\ncd xeus-r-notebooks\npixi add xeus-r jupyterlab\npixi run jupyter lab\n```\n\n## Install with mamba\n\nxeus-r is packaged on conda-forge for Linux, macOS and Windows. Create an\nenvironment with xeus-r and JupyterLab, then start JupyterLab:\n\n```bash\nmamba create -n xeus-r -c conda-forge xeus-r jupyterlab\nmamba activate xeus-r\njupyter lab\n```\n\n`conda` accepts the same commands.\n\n## Use xeus-r\n\nCreate a notebook and select the xr kernel, which is listed with your R\nversion, for example **R 4.5 (xr)**. To try xeus-r without a\nlocal install, open [JupyterLite](https://jupyter-xeus.github.io/xeus-r/)\nor use the Binder badge above.\n\n## Develop with Pixi\n\nRun these commands from the root of your xeus-r checkout, on Linux or\nmacOS. Pixi installs the environments each command needs from\n`pixi.lock` the first time.\n\n| Command | What it does |\n| --- | --- |\n| `pixi run build` | Build the kernel and install it in the Pixi environment. |\n| `pixi run test` | Run all the native tests: C++, kernel and R runtime. |\n| `pixi run lab` | Open the [manual-testing notebook](notebooks/manual-testing.ipynb) in JupyterLab with the kernel you built. |\n| `pixi run validate` | Build and test the native and WebAssembly kernels. Add `--native` or `--wasm` to check one of them. |\n| `pixi run format` | Format the kernel's R code with Air. |\n\n`pixi run build` formats the R code before building. Commit the files it\nchanges: CI fails when they are out of date.\n\n`pixi run build` reuses the existing CMa",
     "security_policy": null
   },
   "jupyter-xeus/xeus-sql": {
@@ -9465,8 +9466,8 @@
     "security_policy": null
   },
   "jupyter/security-inventory": {
-    "head": "94f9cd7138d98e2d8fccc1ebcbf81914dcea862e",
-    "last_commit": "2026-12-14",
+    "head": "96236150276a92777686eb1b7641226899f17c14",
+    "last_commit": "2026-12-15",
     "n_files": 73,
     "file_types": {
       "config": 17,
@@ -9808,8 +9809,8 @@
     "security_policy": null
   },
   "jupyter/try-jupyter": {
-    "head": "3f0c5c25729beeed2628bf5b0c6f6d79b444126c",
-    "last_commit": "2026-12-14",
+    "head": "789132f619c59489748c42f894aaf5cf5ec4c746",
+    "last_commit": "2026-12-15",
     "n_files": 40,
     "file_types": {
       "other": 4,
@@ -11195,8 +11196,8 @@
     "security_policy": null
   },
   "jupyterhealth/jupyterhealth-exchange": {
-    "head": "c7154076dbea3dd6a93cda20205096e063f31791",
-    "last_commit": "2026-12-11",
+    "head": "d10159c49609d8246a2508a6492eb5ab3e6aedee",
+    "last_commit": "2026-12-15",
     "n_files": 965,
     "file_types": {
       "other": 14,
@@ -12952,8 +12953,8 @@
     "security_policy": null
   },
   "jupyterhub/jupyterhub": {
-    "head": "bb48fd3ae2d80dfe7abadf9e9d98fd3e77627c16",
-    "last_commit": "2026-12-14",
+    "head": "1730805834fc2833bd05707e85bd71dfadc7c1bc",
+    "last_commit": "2026-12-15",
     "n_files": 440,
     "file_types": {
       "other": 18,
@@ -13033,8 +13034,8 @@
     }
   },
   "jupyterhub/jupyterhub-container-images": {
-    "head": "52f0136f721eb7592d57c8bcc47ae3d696b7392c",
-    "last_commit": "2026-12-07",
+    "head": "601fdc61c3630ad7d724785195c99de859605cab",
+    "last_commit": "2026-12-15",
     "n_files": 20,
     "file_types": {
       "config": 8,
@@ -14839,8 +14840,8 @@
     "security_policy": null
   },
   "jupyterhub/zero-to-jupyterhub-k8s": {
-    "head": "41a3a3d952f1c7f5d1d31ddd3c7ce180bc51d499",
-    "last_commit": "2026-12-11",
+    "head": "5b9193e197f44c25638428e4719e67af1733b7e0",
+    "last_commit": "2026-12-15",
     "n_files": 213,
     "file_types": {
       "other": 24,
@@ -16623,8 +16624,8 @@
     "security_policy": null
   },
   "jupyterlab/jupyterlab": {
-    "head": "990c2add91eb8810bd0dd267a01eb8648fb719cd",
-    "last_commit": "2026-12-14",
+    "head": "1440b7d53fcbbb44a39cd5ac2b779526f2996861",
+    "last_commit": "2026-12-15",
     "n_files": 3162,
     "file_types": {
       "config": 611,
@@ -18303,8 +18304,8 @@
     "security_policy": null
   },
   "jupyterlab/language-packs": {
-    "head": "43163f5e8bf1c8459608e14ce33987ac5024335e",
-    "last_commit": "2026-12-08",
+    "head": "d8753b80d41ac9c4f9909a923ca6d66c7c2cd018",
+    "last_commit": "2026-12-15",
     "n_files": 832,
     "file_types": {
       "docs": 101,
@@ -19325,16 +19326,16 @@
     }
   },
   "jupyterlite/cockle": {
-    "head": "a641d71801ed21ca3afd197b0c49aac758cf0ff5",
-    "last_commit": "2026-12-10",
-    "n_files": 294,
+    "head": "0bc741bd749148e4ce3b43e4a9209bb3765893dd",
+    "last_commit": "2026-12-15",
+    "n_files": 297,
     "file_types": {
       "config": 27,
       "other": 7,
       "docs": 8,
       "media": 3,
       "web": 4,
-      "code": 245
+      "code": 248
     },
     "packages": [
       {
@@ -19383,7 +19384,7 @@
     "images": [],
     "build_requires": [],
     "mentions": {},
-    "readme": "# cockle\n\n[![codecov](https://codecov.io/gh/jupyterlite/cockle/graph/badge.svg)](https://codecov.io/gh/jupyterlite/cockle)\n\nIn-browser bash-like shell implemented in a combination of TypeScript and WebAssembly.\n\nUsed in the [JupyterLite terminal extension](https://github.com/jupyterlite/terminal).\n\nTry it out outside of JupyterLite on GitHub Pages at https://jupyterlite.github.io/cockle.\n\n<img alt=\"Demo\" src=\"demo.png\" width=\"800px\">\n\nCommands of the following types are supported:\n\n1. Built-in TypeScript commands such as `history`. The source code for these is within this repo.\n2. WebAssembly commands, from C/C++ source code, compiled into `.js` and `.wasm` files.\n   These are usually built by [Emscripten-forge](https://emscripten-forge.org/) although they can be\n   manually built, and are added to a deployment during the deployment build process.\n3. JavaScript commands that are loaded and run in the same as WebAssembly commands except they have\n   a `.js` file and no `.wasm` file. There is an example of creating a JavaScript command from\n   TypeScript source code for use in the Jupyterlite terminal in the\n   [terminal-javascript-command](https://github.com/ianthomas23/terminal-javascript-command) repo.\n4. External commands which are TypeScript commands that run in the main browser UI thread rather\n   than the WebWorker that the `cockle` shell runs in. These are registered when a `cockle` `Shell`\n   is constructed. There is an example of an external command which is packaged as a JupyterLite\n   extension in the\n   [terminal-external-command](https://github.com/ianthomas23/terminal-external-command) repo.\n\n[Emscripten-forge](https://emscripten-forge.org/) packages containing WebAssembly commands that are\ncurrently supported and tested are as follows. Each package contains a single commmand with the same\nname as the package unless otherwise specified:\n\n- `awk`\n- `coreutils`: multiple core commands including `cat`, `cp`, `echo`, `ls`, `mkdir`, `mv`, `rm`, `touch`, `uname`, and `wc`\n- `findutils`: `find` command\n- [`git2cpp`](https://git2cpp.readthedocs.io/): a `git` implementation\n- `grep`\n- `jq`\n- `less`\n- `lua`\n- `nano`\n- `ripgrep`: `rg` command\n- `sed`\n- `tree`\n- `vim`\n\n## Version compatibility\n\nThe filesystem used in `cockle` is built using a specific version of Emscripten, and for maximum\ncompatibility the WebAssembly commands used in `cockle` should be built using the same version of\nEmscripten. WebAssembly commands built on Emscripten-forge are hosted ",
+    "readme": "# cockle\n\n[![codecov](https://codecov.io/gh/jupyterlite/cockle/graph/badge.svg)](https://codecov.io/gh/jupyterlite/cockle)\n\nIn-browser bash-like shell implemented in a combination of TypeScript and WebAssembly.\n\nUsed in the [JupyterLite terminal extension](https://github.com/jupyterlite/terminal).\n\nTry it out outside of JupyterLite on GitHub Pages at https://jupyterlite.github.io/cockle.\n\n<img alt=\"Demo\" src=\"demo.png\" width=\"800px\">\n\nCommands of the following types are supported:\n\n1. Built-in TypeScript commands such as `history`. The source code for these is within this repo.\n2. WebAssembly commands, from C/C++ source code, compiled into `.js` and `.wasm` files.\n   These are usually built by [Emscripten-forge](https://emscripten-forge.org/) although they can be\n   manually built, and are added to a deployment during the deployment build process.\n3. JavaScript commands that are loaded and run in the same as WebAssembly commands except they have\n   a `.js` file and no `.wasm` file. There is an example of creating a JavaScript command from\n   TypeScript source code for use in the Jupyterlite terminal in the\n   [terminal-javascript-command](https://github.com/ianthomas23/terminal-javascript-command) repo.\n   A JavaScript command can also be registered by name and URL when a `cockle` `Shell` is\n   constructed, using the `javaScriptCommands` option.\n4. External commands which are TypeScript commands that run in the main browser UI thread rather\n   than the WebWorker that the `cockle` shell runs in. These are registered when a `cockle` `Shell`\n   is constructed. There is an example of an external command which is packaged as a JupyterLite\n   extension in the\n   [terminal-external-command](https://github.com/ianthomas23/terminal-external-command) repo.\n\n[Emscripten-forge](https://emscripten-forge.org/) packages containing WebAssembly commands that are\ncurrently supported and tested are as follows. Each package contains a single commmand with the same\nname as the package unless otherwise specified:\n\n- `awk`\n- `coreutils`: multiple core commands including `cat`, `cp`, `echo`, `ls`, `mkdir`, `mv`, `rm`, `touch`, `uname`, and `wc`\n- `findutils`: `find` command\n- [`git2cpp`](https://git2cpp.readthedocs.io/): a `git` implementation\n- `grep`\n- `jq`\n- `less`\n- `lua`\n- `nano`\n- `ripgrep`: `rg` command\n- `sed`\n- `tree`\n- `vim`\n\n## Version compatibility\n\nThe filesystem used in `cockle` is built using a specific version of Emscripten, and for maximum\ncompatibility the WebAs",
     "security_policy": null
   },
   "jupyterlite/demo": {
@@ -19634,8 +19635,8 @@
     "security_policy": null
   },
   "jupyterlite/jupyterlite": {
-    "head": "116cff18142651c43720642732fbf088bf45d587",
-    "last_commit": "2026-12-14",
+    "head": "229465321086cbdbb421303f6eb3e0cb8a74180a",
+    "last_commit": "2026-12-15",
     "n_files": 510,
     "file_types": {
       "config": 93,
@@ -20091,8 +20092,8 @@
     "security_policy": null
   },
   "jupyterlite/pyodide-kernel": {
-    "head": "0d00affb893d1c4dcbd110ee9eab5fadddad2de6",
-    "last_commit": "2026-12-09",
+    "head": "02173bc4add58350f43700be10acac6a1983b75b",
+    "last_commit": "2026-12-15",
     "n_files": 123,
     "file_types": {
       "config": 33,
@@ -20194,7 +20195,7 @@
       "jupyter-builder"
     ],
     "mentions": {},
-    "readme": "# jupyterlite-pyodide-kernel\n\n> A Python kernel for [JupyterLite](https://jupyterlite.rtfd.io) powered by\n> [Pyodide](https://pyodide.org),\n\n[![ci-badge]][ci] [![lite-badge]][lite] [![docs-badge]][docs]\n\n[ci-badge]: https://github.com/jupyterlite/pyodide-kernel/workflows/Test/badge.svg\n[lite-badge]: https://jupyterlite.rtfd.io/en/latest/_static/badge.svg\n[lite]: https://jupyterlite-pyodide-kernel.rtfd.io/en/latest/_static\n[ci]: https://github.com/jupyterlite/pyodide-kernel/actions?query=branch%3Amain\n[docs-badge]:\n  https://readthedocs.org/projects/jupyterlite-pyodide-kernel/badge/?version=latest\n[docs]: https://jupyterlite-pyodide-kernel.readthedocs.io/en/latest/?badge=latest\n\n## Install\n\nTo install the Pyodide kernel labextension and the CLI addons for `jupyter lite`, run:\n\n```bash\npip install jupyterlite-pyodide-kernel\n```\n\nor with `conda`, `mamba`, `micromamba`, etc.\n\n```bash\nconda install -c conda-forge jupyterlite-pyodide-kernel\n```\n\n> For more options see the [development install](#development-install) or [contributing\n> guide][contrib].\n\n### Optional Features\n\n#### Lock\n\nInstall the `[lock]` extra for compatible versions of [`pyodide-lock`][pyodide-lock] and\n[`uv`][uv], used to add local or PyPI packages and their import name and dependency\ninformation to the Pyodide lockfile:\n\n- from PyPI: `jupyterlite-pyodide-kernel[lock]`\n- from `conda-forge`: `jupyterlite-pyodide-kernel-with-lock`\n\n[pyodide-lock]: https://pypi.org/project/pyodide-lock\n[uv]: https://pypi.org/project/uv\n\n### Compatibility\n\n#### With Jupyter\n\n| status | `jupyterlite-pyodide-kernel` | `jupyterlite-core` |   `jupyterlab`   |    `notebook`    |  `retrolab`  |\n| :----: | :--------------------------: | :----------------: | :--------------: | :--------------: | :----------: |\n| alpha  |           `0.9.*`            | `>=0.9.0b1,<0.10`  | `>=4.7.0b1,<4.8` | `>=7.7.0b1,<7.8` |      -       |\n| stable |           `0.8.*`            |    `>=0.8,<0.9`    |  `>=4.6.0,<4.7`  |  `>=7.6.0,<7.7`  |      -       |\n| stable |           `0.7.*`            |    `>=0.7,<0.8`    |  `>=4.5.0,<4.6`  |  `>=7.5.0,<7.6`  |      -       |\n| stable |           `0.6.*`            |    `>=0.6,<0.7`    |  `>=4.4.3,<4.5`  |  `>=7.4.3,<7.5`  |      -       |\n| stable |           `0.5.*`            |    `>=0.5,<0.6`    |  `>=4.3.0,<4.4`  |  `>=7.3.0,<7.4`  |      -       |\n| stable |           `0.4.*`            |    `>=0.4,<0.5`    |  `>=4.2.0,<4.3`  |  `>=7.2.0,<7.3`  |      -       |\n| stable |           `0.3.*`",
+    "readme": "# jupyterlite-pyodide-kernel\n\n> A Python kernel for [JupyterLite](https://jupyterlite.rtfd.io) powered by\n> [Pyodide](https://pyodide.org),\n\n[![ci-badge]][ci] [![lite-badge]][lite] [![docs-badge]][docs]\n\n[ci-badge]: https://github.com/jupyterlite/pyodide-kernel/workflows/Test/badge.svg\n[lite-badge]: https://jupyterlite.rtfd.io/en/latest/_static/badge.svg\n[lite]: https://jupyterlite-pyodide-kernel.rtfd.io/en/latest/_static\n[ci]: https://github.com/jupyterlite/pyodide-kernel/actions?query=branch%3Amain\n[docs-badge]:\n  https://readthedocs.org/projects/jupyterlite-pyodide-kernel/badge/?version=latest\n[docs]: https://jupyterlite-pyodide-kernel.readthedocs.io/en/latest/?badge=latest\n\n## Install\n\nTo install the Pyodide kernel labextension and the CLI addons for `jupyter lite`, run:\n\n```bash\npip install jupyterlite-pyodide-kernel\n```\n\nor with `conda`, `mamba`, `micromamba`, etc.\n\n```bash\nconda install -c conda-forge jupyterlite-pyodide-kernel\n```\n\n> For more options see the [development install](#development-install) or [contributing\n> guide][contrib].\n\n### Optional Features\n\n#### Lock\n\nInstall the `[lock]` extra for compatible versions of [`pyodide-lock`][pyodide-lock] and\n[`uv`][uv], used to add local or PyPI packages and their import name and dependency\ninformation to the Pyodide lockfile:\n\n- from PyPI: `jupyterlite-pyodide-kernel[lock]`\n- from `conda-forge`: `jupyterlite-pyodide-kernel-with-lock`\n\n[pyodide-lock]: https://pypi.org/project/pyodide-lock\n[uv]: https://pypi.org/project/uv\n\n### Compatibility\n\n#### With Jupyter\n\n| status | `jupyterlite-pyodide-kernel` | `jupyterlite-core` |  `jupyterlab`  |   `notebook`   |  `retrolab`  |\n| :----: | :--------------------------: | :----------------: | :------------: | :------------: | :----------: |\n| alpha  |           `0.10.*`           | `>=0.10.0a0,<0.11` | `>=4.7.0,<4.8` | `>=7.7.0,<7.8` |      -       |\n| stable |           `0.9.*`            |   `>=0.9,<0.10`    | `>=4.7.0,<4.8` | `>=7.7.0,<7.8` |      -       |\n| stable |           `0.8.*`            |    `>=0.8,<0.9`    | `>=4.6.0,<4.7` | `>=7.6.0,<7.7` |      -       |\n| stable |           `0.7.*`            |    `>=0.7,<0.8`    | `>=4.5.0,<4.6` | `>=7.5.0,<7.6` |      -       |\n| stable |           `0.6.*`            |    `>=0.6,<0.7`    | `>=4.4.3,<4.5` | `>=7.4.3,<7.5` |      -       |\n| stable |           `0.5.*`            |    `>=0.5,<0.6`    | `>=4.3.0,<4.4` | `>=7.3.0,<7.4` |      -       |\n| stable |           `0.4.*`            |    `>=0.4,<0.5`   ",
     "security_policy": null
   },
   "jupyterlite/repo2jupyterlite": {
@@ -20387,15 +20388,15 @@
     "security_policy": null
   },
   "jupyterlite/xeus": {
-    "head": "d9ac18e7980cdd2fc083cc6eb8528e64890be433",
-    "last_commit": "2026-12-10",
+    "head": "5db8b78dbd6b89c769b828a932e4c6f27d1a3682",
+    "last_commit": "2026-12-15",
     "n_files": 105,
     "file_types": {
-      "config": 49,
+      "config": 50,
       "other": 3,
       "docs": 10,
       "web": 2,
-      "code": 35,
+      "code": 34,
       "media": 2,
       "notebook": 4
     },
@@ -20473,7 +20474,7 @@
       "jupyter-builder"
     ],
     "mentions": {},
-    "readme": "# JupyterLite Xeus\n\n[![Github Actions Status](https://github.com/jupyterlite/xeus/workflows/Build/badge.svg)](https://github.com/jupyterlite/xeus/actions/workflows/build.yml)\n\n`jupyterlite-xeus` is an extension for JupyterLite that enables fully client-side Jupyter environments powered by xeus kernels compiled to WebAssembly (Wasm). It allows users to create statically-served Jupyter deployments with custom pre-built environments — no server required.\n\nThe core feature of `jupyterlite-xeus` is its integration with [emscripten-forge](https://github.com/emscripten-forge), a conda package distribution tailored for WebAssembly. This makes it possible to bundle your favorite scientific or data analysis packages directly into the browser-based environment, delivering a reproducible computing experience with zero backend dependencies.\n\nIdeal for demos, educational resources, and offline computing. Use it in combination with [Voici](https://github.com/voila-dashboards/voici)!\n\nCurrently supported kernels are:\n\n- [xeus-python](https://github.com/jupyter-xeus/xeus-python)\n- [xeus-lua](https://github.com/jupyter-xeus/xeus-lua)\n- [xeus-r](https://github.com/jupyter-xeus/xeus-r)\n- [xeus-cpp](https://github.com/compiler-research/xeus-cpp)\n- [xeus-nelson](https://github.com/jupyter-xeus/xeus-nelson)\n- [xeus-javascript](https://github.com/jupyter-xeus/xeus-javascript)\n\n## Quickstart\n\nThe easiest way to deploy your Notebooks using xeus lite kernels is through [Notebook.link](https://notebook.link), try it!\n\nAlternatively, you can use the template repository https://github.com/jupyterlite/xeus-lite-demo to quickstart your own deployment of jupyterlite on Github pages including jupyterlite-xeus.\n\n## Requirements\n\n- JupyterLab >= 4.0.0\n\n## Installation\n\nYou can install `jupyterlite-xeus` with conda/mamba\n\n```\nmamba install -c conda-forge jupyterlite-xeus\n```\n\nOr with `pip` (you must install micromamba 2.0.5):\n\n```\npip install jupyterlite-xeus\n```\n\n## Documentation\n\nLearn more about `jupyterlite-xeus` and test our live demo on https://jupyterlite-xeus.readthedocs.io\n\n## Contributing\n\n### Development install from a conda / mamba environment\n\nCreate the conda environment with `conda`/`mamba`/`micromamba` (replace `micromamba` with `conda` or `mamba` according to your preference):\n\n```bash\nmicromamba create -f environment-dev.yaml -n xeus-lite-dev\n```\n\nActivate the environment:\n\n```bash\nmicromamba activate xeus-lite-dev\n```\n\n```bash\npython -m pip install . -v --no-build-isolation",
+    "readme": "# JupyterLite Xeus\n\n[![Github Actions Status](https://github.com/jupyterlite/xeus/workflows/Build/badge.svg)](https://github.com/jupyterlite/xeus/actions/workflows/build.yml)\n\n`jupyterlite-xeus` is an extension for JupyterLite that enables fully client-side Jupyter environments powered by xeus kernels compiled to WebAssembly (Wasm). It allows users to create statically-served Jupyter deployments with custom pre-built environments — no server required.\n\nThe core feature of `jupyterlite-xeus` is its integration with [emscripten-forge](https://github.com/emscripten-forge), a conda package distribution tailored for WebAssembly. This makes it possible to bundle your favorite scientific or data analysis packages directly into the browser-based environment, delivering a reproducible computing experience with zero backend dependencies.\n\nIdeal for demos, educational resources, and offline computing. Use it in combination with [Voici](https://github.com/voila-dashboards/voici)!\n\nCurrently supported kernels are:\n\n- [xeus-python](https://github.com/jupyter-xeus/xeus-python)\n- [xeus-lua](https://github.com/jupyter-xeus/xeus-lua)\n- [xeus-r](https://github.com/jupyter-xeus/xeus-r)\n- [xeus-cpp](https://github.com/compiler-research/xeus-cpp)\n- [xeus-javascript](https://github.com/jupyter-xeus/xeus-javascript)\n\n## Quickstart\n\nThe easiest way to deploy your Notebooks using xeus lite kernels is through [Notebook.link](https://notebook.link), try it!\n\nAlternatively, you can use the template repository https://github.com/jupyterlite/xeus-lite-demo to quickstart your own deployment of jupyterlite on Github pages including jupyterlite-xeus.\n\n## Requirements\n\n- JupyterLab >= 4.0.0\n\n## Installation\n\nYou can install `jupyterlite-xeus` with conda/mamba\n\n```\nmamba install -c conda-forge jupyterlite-xeus\n```\n\nOr with `pip`:\n\n```\npip install jupyterlite-xeus\n```\n\n## Documentation\n\nLearn more about `jupyterlite-xeus` and test our live demo on https://jupyterlite-xeus.readthedocs.io\n\n## Contributing\n\n### Development install from a conda / mamba environment\n\nCreate the conda environment with `conda`/`mamba`/`micromamba` (replace `micromamba` with `conda` or `mamba` according to your preference):\n\n```bash\nmicromamba create -f environment-dev.yaml -n xeus-lite-dev\n```\n\nActivate the environment:\n\n```bash\nmicromamba activate xeus-lite-dev\n```\n\n```bash\npython -m pip install . -v --no-build-isolation\n```\n\nThen make your `jupyterlite` build as usual, [see the JupyterLite documentation for more in",
     "security_policy": null
   },
   "jupyterlite/xeus-lite-demo": {

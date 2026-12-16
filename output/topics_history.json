@@ -1470,5 +1470,49 @@
       "missing": 32,
       "n/a": 154
     }
+  },
+  "2026-12-16": {
+    "zizmor": {
+      "done": 28,
+      "partial": 4,
+      "missing": 242,
+      "n/a": 154
+    },
+    "security-policy": {
+      "done": 129,
+      "partial": 2,
+      "missing": 18,
+      "n/a": 279
+    },
+    "pypi-attestations": {
+      "done": 40,
+      "partial": 1,
+      "missing": 96,
+      "n/a": 291
+    },
+    "npm-trusted-publishing": {
+      "done": 28,
+      "partial": 3,
+      "missing": 21,
+      "n/a": 376
+    },
+    "supported-python": {
+      "done": 20,
+      "partial": 1,
+      "missing": 116,
+      "n/a": 291
+    },
+    "owner": {
+      "done": 428,
+      "partial": 0,
+      "missing": 0,
+      "n/a": 0
+    },
+    "pull-request-target": {
+      "done": 240,
+      "partial": 2,
+      "missing": 32,
+      "n/a": 154
+    }
   }
 }
