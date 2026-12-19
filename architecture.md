@@ -7,7 +7,7 @@ GitHub, PyPI, npm, pypistats.org, deps.dev, Docker Hub, Quay, an LLM
         │
         ▼
 scripts/1..8  ──►  output/*.json, *.csv, *.txt  ──►  docs/insights.py  ──►  Sphinx site
- (pipeline)        (committed to git)                (writes the pages)      (GitHub Pages)
+ (pipeline)        (committed to git)                (writes the pages)      (Read the Docs)
 ```
 
 ## Rules
@@ -23,8 +23,8 @@ scripts/1..8  ──►  output/*.json, *.csv, *.txt  ──►  docs/insights.p
 | Step | Script | Reads | Writes |
 |---|---|---|---|
 | 1 | `1_inventory.py` | `ORGS`, GitHub | `repos.json` |
-| 2 | `2_scan_repos.py` | `repos.json`, GitHub clones | `scan.json` |
-| 3 | `3_packages.py` | `repos.json`, `scan.json`, PyPI, npm, pypistats, deps.dev | `packages.json` |
+| 2 | `2_scan_repos.py` | `repos.json`, GitHub clones and API | `scan.json` |
+| 3 | `3_packages.py` | `repos.json`, `scan.json`, PyPI, npm, pypistats, deps.dev, git tags | `packages.json`, `releases.csv` |
 | 4 | `4_images.py` | `NAMESPACES`, `repos.json`, `scan.json`, Docker Hub, Quay | `images.json`, `images.txt` |
 | 5 | `5_classify.py` | `repos.json`, `scan.json`, `packages.json`, clones, LLM | `classification.json` |
 | 6 | `6_build_dataset.py` | steps 1 to 5 | `jupyter_repos.json` |
@@ -32,11 +32,15 @@ scripts/1..8  ──►  output/*.json, *.csv, *.txt  ──►  docs/insights.p
 | 8 | `8_topics.py` | `scan.json`, `jupyter_repos.json` | `topics.json`, `topics_history.json` |
 
 `common.py` has what the scripts share: reading and writing JSON, and `fetch_json`, which caches answers for
-24 hours in `.cache/http/` and retries on rate limits (HTTP 429) and server errors.
+24 hours in `.cache/http/`. It downloads with urllib3, which keeps connections open between requests and retries on
+rate limits (HTTP 429) and server errors, waiting as long as the server's Retry-After or X-RateLimit-Reset header
+asks (up to 5 minutes). `RETRIES` counts the retries. `Progress` shows how far a step has got when it runs in a
+terminal.
 
 Step 2 keeps, for each repo: file counts by type, the packages its manifests declare, a summary of its workflows
-(triggers, secrets, what they publish), the actions it uses, the images its chartpress files build, the build
-requirements of its `pyproject.toml`, the start of its README, its SECURITY.md and the emails in it, and which of a few words (zizmor, pre-commit) its CI files and
+(triggers, secrets, what they publish, and which run on pull_request_target, whether a zizmor comment marks them
+as reviewed and which of them GitHub reports as disabled), the actions it uses, the images its chartpress files build,
+the build requirements of its `pyproject.toml`, the start of its README, its SECURITY.md and the emails in it, and which of a few words (zizmor, pre-commit) its CI files and
 pre-commit config mention. A clone is shallow and holds only those files.
 Symbolic links are never followed.
 
@@ -58,10 +62,11 @@ All in `output/`. Repos are named `org/repo`.
 
 | File | Shape |
 |---|---|
-| `repos.json` | `fetched_on`, `orgs`, and `repos`: full_name, org, name, description, is_fork. |
+| `repos.json` | `fetched_on`, `orgs`, and `repos`: full_name, org, name, description, is_fork, owner. |
 | `scan.json` | `{repo: facts from step 2}`. |
 | `packages.json` | `accepted`: system (PYPI or NPM), name, repo, reason, downloads_last_month, dependents, last_published, and for the latest release (the default version): latest_published, and `attested` and `requires_python` (PyPI) or `trusted_publishing` (npm). `rejected`: candidates that were not confirmed. |
 | `images.json` | `images`: registry, namespace, name, tag, last_published, pulls (all time), reference, repo, reason. |
+| `releases.csv` | A row per version published in the last 90 days: date, system, package, version, repo, and its release notes: the GitHub page of the tag named after the version, or else the changelog the package names on PyPI. |
 | `images.txt` | One image reference per line. |
 | `classification.json` | `{repo: kind, security_boundary, deploys_live_service, rationale, model}`. Written by an LLM. |
 | `jupyter_repos.json` | The repo from step 1, plus its packages, images, content, `used_by` and classification. |
@@ -100,15 +105,16 @@ gets the same answers. Those days are written in the topic, from peps.python.org
 ## The site
 
 `docs/conf.py` calls `insights.build()` every time Sphinx starts. It reads `output/`, then writes the CSV tables and
-the body of the home page to `docs/_generated/` and a page per organization and repo to `docs/orgs/`, and a page per
-topic to `docs/topics/`. These folders are generated and not committed. The other pages are written by hand and include those tables.
+the body of the home page to `docs/_generated/`, a page per organization and repo to `docs/orgs/`, a page per owner
+to `docs/owners/`, and a page per topic to `docs/topics/`. These folders are generated and not committed. The other pages are written by hand and include those tables.
 
 | Page | Content | Source |
 |---|---|---|
-| All organizations (`index.md`) | The sections of an organization page, for all of them: security topics, repos, packages (PyPI, npm) and images. Its body is `_generated/home.md` | `jupyter_repos.json`, `images.json`, `repos.csv` |
+| Overview (`index.md`) | The sections of an organization page, for all of them: security topics, repos, packages (PyPI, npm) and images. Its body is `_generated/home.md` | `jupyter_repos.json`, `images.json`, `repos.csv` |
+| Owners (`owners.md`) | One page per owner, the team that a repo's Owner custom property names: the sections of an organization page, for the repos it owns | `jupyter_repos.json`, `images.json`, `repos.csv` |
 | Organizations (`orgs.md`) | One page per organization that has a repo: its topics, repos, packages (PyPI, npm) and images, and one page per repo below it. Empty tables and sections are left out | `jupyter_repos.json`, `images.json` |
-| Security topics (`topics.md`) | The home page's table of topics, and a page per topic: a table by organization, the repos, most downloaded first, and the days the numbers changed | `topics.json`, `topics_history.json` |
-| Published packages (`packages.md`) | A summary table, then a page with one table for PyPI and one for npm (the home page's tables) | `jupyter_repos.json` |
+| Security topics (`topics.md`) | The home page's table of topics, and a page per topic: a table by owner and one by organization, the repos, most downloaded first, and the days the numbers changed | `topics.json`, `topics_history.json` |
+| Published packages (`packages.md`) | A summary table, then a page with one table for PyPI and one for npm (the home page's tables), and a page of recent releases | `jupyter_repos.json`, `releases.csv` |
 | Container images (`images.md`) | One table of images (the home page's table) | `images.json` |
 | About (`about.md`) | The README | `README.md` |
 
@@ -139,10 +145,10 @@ so it is shown as text and never becomes HTML, a link or a substitution.
 | Workflow | When | What |
 |---|---|---|
 | `ci.yml` | each push to `main` and each pull request | Formatting (pre-commit, ruff), the tests, and a check that the outputs of steps 6 to 8 match the code. Steps 1 to 5 need the network or an LLM, so they are not rerun. |
-| `docs.yml` | each push to `main` and each pull request; on `main` it also publishes | Builds the site with warnings as errors. |
-| `update.yml` | every day | Runs steps 1 to 8, commits `output/`, then calls `docs.yml`. |
+| `update.yml` | every day | Runs steps 1 to 8 and commits `output/`. Read the Docs rebuilds the site on the push. |
 
-Actions are pinned to commit SHAs.
+Actions are pinned to commit SHAs. Read the Docs builds the site with warnings as errors (see `.readthedocs.yaml`) and
+publishes it.
 
 ## Adding things
 
@@ -151,6 +157,9 @@ Actions are pinned to commit SHAs.
 - **A column in the repo tables:** add it in `7_table.py` and in `repo_rows` of `insights.py`.
 - **A security topic:** write a module in `scripts/topics/` like `zizmor.py` and add it to `TOPICS` in step 8. If it needs a
   fact step 2 does not keep, such as a word to find in workflows, add it to `MENTIONS` there and rerun step 2. The site
-  needs no change.
+  needs no change. Its detection text and the meanings of its statuses are Markdown. Long text can go in a Markdown
+  file next to the module, read with `markdown(__file__)`, like `pull_request_target.md`.
+  `org_link` adds a column to its table by organization that links to a page of each organization, like a GitHub
+  settings page.
 - **Another kind of published thing:** a new step before step 6 that writes its own file with a `repo` and a
   `reason`; read it in step 6; add a table like the package and image tables.

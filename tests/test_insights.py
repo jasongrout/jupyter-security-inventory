@@ -1,5 +1,8 @@
 """Tests for docs/insights.py, which writes the site's pages."""
 
+import re
+from collections import Counter
+
 import insights
 
 
@@ -9,12 +12,14 @@ def test_plain_keeps_text_from_repos_from_becoming_html_or_markdown():
     assert insights.plain("[click](evil)") == "\\[click\\]\\(evil\\)"  # a link the model was tricked into writing
 
 
-def test_summary_sentence_reads_as_one_sentence():
+def test_summary_sentence_reads_as_one_sentence_and_links_its_counts():
     counts = {"repos": 35, "packaged": 6, "boundaries": 1, "services": 0}
-    assert insights.summary_sentence("[github.com/jupyter-book](https://github.com/jupyter-book)", counts) == (
+    sentence = insights.summary_sentence("[github.com/jupyter-book](https://github.com/jupyter-book)", counts)
+    assert re.sub(r"<[^>]+>", "", sentence) == (
         "[github.com/jupyter-book](https://github.com/jupyter-book) has 35 public repositories: "
         "6 publish a package and 1 is a security boundary."
     )
+    assert '<a href="?has=security%20boundary#repositories">1</a>' in sentence
 
 
 def test_a_table_writes_its_cells_for_the_page_and_its_values_for_the_download(tmp_path, monkeypatch):
@@ -41,6 +46,7 @@ def make_repo(full_name, packages, boundary=None):
     return {
         "full_name": full_name,
         "org": org,
+        "owner": None,
         "packages": [
             {
                 "system": system,
@@ -76,7 +82,7 @@ def test_published_lists_one_registry_most_downloaded_first():
 def test_package_table_has_the_values_and_the_links_of_a_package():
     data = make_data(make_repo("jupyterhub/jupyterhub", [("PYPI", "jupyterhub", 1234, 56)], "runs multi-user servers"))
     table = insights.package_table(data, "PYPI", ["jupyterhub/jupyterhub"])
-    assert table.rows == [["jupyterhub", "jupyterhub", "jupyterhub/jupyterhub", 1234, 56, "2026-10-20"]]
+    assert table.rows == [["jupyterhub", "jupyterhub", "jupyterhub/jupyterhub", 1234, 56, "2026-10-20", None, None]]
     assert table.cells == [
         [
             "[jupyterhub](https://pypi.org/project/jupyterhub/)",
@@ -85,6 +91,8 @@ def test_package_table_has_the_values_and_the_links_of_a_package():
             "[1,234](https://pypistats.org/packages/jupyterhub)",
             "56",
             "[2026-10-20]{.date}",
+            "",
+            "",
         ]
     ]
 
@@ -165,3 +173,87 @@ def test_topic_repo_table_lists_the_most_downloaded_first_and_leaves_out_what_do
     table = insights.topic_repo_table(data, {"id": "t"})
     assert [row[0] for row in table.rows] == ["o/done", "o/missing"]
     assert "blob/c0ffee/a%20b.yml" in table.cells[0][-1]
+
+
+def test_a_topic_is_finished_only_when_every_applicable_repo_is_done():
+    assert insights.progress(Counter({"done": 199, "missing": 1})) == 99  # not rounded up to 100
+    assert insights.progress(Counter({"done": 3, "n/a": 5})) == 100
+    assert insights.progress(Counter({"n/a": 5})) == 100  # nothing to do
+    assert "topic-finished" in insights.progress_cell(Counter({"done": 3}))
+    assert "topic-finished" not in insights.progress_cell(Counter({"done": 199, "partial": 1}))
+
+
+def test_the_topics_and_counts_of_an_owner_page_link_to_their_repos_on_the_topic_page():
+    data = make_data(make_repo("o/r", []))
+    data.topics = [{"id": "t", "title": "T & co", "question": "Q?"}]
+    data.results = {"t": {"o/r": {"status": "done"}}}
+    topic, _, _, _, done, partial, *_ = insights.topic_summary(data, ["o/r"], {"owner": "Jupyter Book"}).cells[0]
+    assert topic == '<a href="../topics/t.html?owner=Jupyter%20Book#repositories">T &amp; co</a>'
+    assert done == '<a href="../topics/t.html?owner=Jupyter%20Book&amp;status=done#repositories">1</a>'
+    assert partial == "0"  # nothing to list
+
+
+def test_the_owner_table_links_the_repos_without_an_owner_to_the_filter_on_their_owner_column():
+    data = make_data(make_repo("o/r", []))
+    data.results = {"t": {"o/r": {"status": "missing"}}}
+    owner, _, applies, *_ = insights.topic_group_table(data, {"id": "t"}, "owner").cells[0]
+    # tables.js filters on the text of the owner column of the repository table.
+    assert owner == insights.owner_link(None) == "no owner"
+    assert applies == '<a href="?owner=no%20owner#repositories">1</a>'
+
+
+def test_a_topic_can_link_each_organization_of_its_table_by_organization():
+    data = make_data(make_repo("o/r", []))
+    data.results = {"t": {"o/r": {"status": "missing"}}}
+    topic = {"id": "t", "org_link": ["settings", "https://github.com/organizations/{org}/settings"]}
+    table = insights.topic_group_table(data, topic, "organization")
+    assert (table.header[-1], table.cells[0][-1]) == (
+        "settings",
+        "[settings](https://github.com/organizations/o/settings)",
+    )
+    assert "settings" not in insights.topic_group_table(data, {"id": "t"}, "organization").header
+
+
+def test_the_json_of_a_topic_has_what_jupyter_org_reads():
+    data = insights.Data()
+    topic = insights.topic_json(data, data.topics[0])
+    assert topic.keys() >= {"updated"}
+    assert topic["repos"][0].keys() >= {
+        "repo",
+        "owner",
+        "done",
+        "partial",
+        "evidence",
+        "commit",
+        "downloads",
+        "packages",
+    }
+    assert topic["history"][0].keys() >= {"date", "in scope", "done", "partial", "missing", "not applicable"}
+    assert "not_applicable" in topic
+    assert topic["organizations"][0].keys() >= {"name", "repos", "dot_github", "security_policy", "own"}
+
+
+def test_pypi_publishing_puts_a_token_before_the_tool_that_publishes():
+    assert insights.pypi_publishing({"secrets": ["pypi_password"], "publishes": ["pypi"]}) == "token"
+    assert insights.pypi_publishing({"secrets": ["NPM_TOKEN"], "publishes": ["jupyter_releaser"]}) == "releaser"
+    assert insights.pypi_publishing({}) is None
+
+
+def test_a_release_is_major_minor_or_patch_by_semver():
+    cases = {
+        "2.0.0": "major",
+        "0.9.0": "major",  # before 1.0, a new minor version may break things
+        "4.3": "minor",
+        "4.3.1": "patch",
+        "0.9.1": "patch",
+        "1.2.0.post1": "patch",
+        "4.0.0rc1": "pre-release",
+        "1.1.0.dev0": "pre-release",
+        "7.7.0-beta.1": "pre-release",
+    }
+    assert {version: insights.semver_change(version) for version in cases} == cases
+
+
+def test_release_notes_from_a_package_never_become_markdown():
+    assert insights.notes_link("javascript:alert(1)") == ""
+    assert insights.notes_link("https://x.org/a)b c") == "[changelog](https://x.org/a%29b%20c)"

@@ -4,7 +4,8 @@ conf.py calls build(), which:
 - writes CSV tables into docs/_generated/ for the pages to include, each with its plain values in downloads/,
 - writes the body of the home page (docs/_generated/home.md), which has the sections of an organization page,
 - writes a page per organization (docs/orgs/<org>.md) and per repository (docs/orgs/<org>/<repo>.md),
-  and a page per security topic (docs/topics/<topic>.md),
+  a page per owner (docs/owners/<owner>.md) and a page per security topic (docs/topics/<topic>.md),
+- writes the data of each topic page as JSON, served as topics/<topic>.json, which jupyter.org reads,
 - returns the notes that the hand-written pages quote, as MyST substitutions: {{ downloads_note }}, ...
 
 Text that comes from the repositories themselves (descriptions, labels, workflow contents) goes through
@@ -14,13 +15,18 @@ Repositories are listed most downloaded first, then by how many other repositori
 """
 
 import csv
+import html
 import json
 import re
 import shutil
+import sys
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
+
+sys.path.insert(0, str(Path(__file__).parents[1] / "scripts"))  # for what the docs share with the pipeline
+from common import pypi_publishing  # noqa: E402
 
 DOCS = Path(__file__).parent
 OUTPUT = DOCS.parent / "output"
@@ -36,6 +42,7 @@ REGISTRIES = {"PYPI": "PyPI", "NPM": "npm"}
 # These tables are not tinted by kind: that is for repo tables.
 PACKAGE_HEADER = ["package", "organization", "repository", "downloads/month", "dependents", "last published"]
 IMAGE_HEADER = ["image", "registry", "tag", "organization", "repository", "all-time pulls", "last published"]
+RELEASE_HEADER = ["date", "package", "version", "change", "registry", "release notes"]
 STATUSES = ["done", "partial", "missing", "n/a"]  # as in scripts/topics/
 NOT_APPLICABLE = "n/a"
 TOPICS_NOTE = (
@@ -52,7 +59,7 @@ REPO_PAGE = """# {title}
 
 {description}
 
-{kind} · [on GitHub](https://github.com/{name}) · scanned at commit [{commit}](https://github.com/{name}/tree/{sha}){fork}
+{kind} · {owner} · [on GitHub](https://github.com/{name}) · scanned at commit [{commit}](https://github.com/{name}/tree/{sha}){fork}
 
 ## Reach
 
@@ -86,13 +93,17 @@ html_theme.sidebar_secondary.remove: true
 
 # {title}
 
-{question}
+**{question}**
 
-{headline}
+{status}
 
 {detection}
 
 {legend}
+
+## By owner
+
+{owners}
 
 ## By organization
 
@@ -109,6 +120,17 @@ html_theme.sidebar_secondary.remove: true
 The days the numbers changed.
 
 {history}
+"""
+
+OWNER_PAGE = """---
+html_theme.sidebar_secondary.remove: true
+---
+
+# {title}
+
+{summary}
+
+{body}
 """
 
 ORG_PAGE = """---
@@ -161,6 +183,24 @@ def org_link(org: str) -> str:
     return f"[{plain(org)}](/orgs/{org}.md)"
 
 
+def owner_of(repo: dict) -> str | None:
+    """Its Owner custom property, or None if it has none. "None" is the property's default value."""
+    return repo["owner"] if repo["owner"] not in (None, "", "None") else None
+
+
+NO_OWNER = "no owner"  # what the site shows for a repo without one, the same everywhere
+
+
+def owner_link(owner: str | None) -> str:
+    if not owner or owner in ("None", NO_OWNER):
+        return NO_OWNER
+    return f"[{plain(owner)}](/owners/{owner_slug(owner)}.md)"
+
+
+def owner_slug(owner: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", owner.lower()).strip("-")
+
+
 def links(full_names) -> str:
     return ", ".join(link(name) for name in full_names)
 
@@ -202,25 +242,38 @@ def stats(top: str | None, count: str) -> str:
     return f"[{count}]({url})"
 
 
+def dependents(top: str | None, count: str) -> str:
+    """A count of dependents that links to the package on deps.dev, which lists them for each version."""
+    if not top or not count or count == "0":
+        return count
+    system, name = top.split(":", 1)
+    return f"[{count}](https://deps.dev/{system.lower()}/{quote(name, safe='')})"
+
+
 def date(day: str | None) -> str:
     """A date in a table, kept on one line: '2026-10-28' would otherwise wrap at its hyphens."""
     return f"[{day}]{{.date}}" if day else ""
 
 
-def counted(number: int, one: str, many: str) -> str:
-    """counted(1, "is a boundary", "are boundaries") -> '1 is a boundary'."""
-    return f"{number} {one if number == 1 else many}"
-
-
 def summary_sentence(subject: str, counts: dict) -> str:
-    """'github.com/jupyter has 60 public repositories: 23 publish a package, 6 are security ...'"""
+    """'github.com/jupyter has 60 public repositories: 23 publish a package, 6 are security ...'
+
+    Each count links to those repos in the page's own tables, which tables.js filters by the query's `has`.
+    """
+
+    def fact(count: int, column: str | None, one: str, many: str) -> str:
+        return f"{count_link(count, repos_href('', has=column))} {one if count == 1 else many}"
+
     facts = [
-        counted(counts["packaged"], "publishes a package", "publish a package"),
-        counted(counts["boundaries"], "is a security boundary", "are security boundaries"),
-        counted(counts["services"], "deploys a live service", "deploy a live service"),
+        fact(counts[key], column, one, many)
+        for key, column, one, many in (
+            ("packaged", "package", "publishes a package", "publish a package"),
+            ("boundaries", "security boundary", "is a security boundary", "are security boundaries"),
+            ("services", "live service", "deploys a live service", "deploy a live service"),
+        )
+        if counts[key]
     ]
-    facts = [fact for fact in facts if not fact.startswith("0 ")]
-    sentence = f"{subject} has " + counted(counts["repos"], "public repository", "public repositories")
+    sentence = f"{subject} has " + fact(counts["repos"], None, "public repository", "public repositories")
     if facts:
         sentence += ": " + (", ".join(facts[:-1]) + " and " + facts[-1] if len(facts) > 1 else facts[0])
     return sentence + "."
@@ -272,6 +325,12 @@ class Data:
     def __init__(self):
         dataset = load("jupyter_repos.json")
         self.repos = {repo["full_name"]: repo for repo in dataset["repos"]}
+        self.archived = dataset.get("archived_repos", [])
+        # not before step 8 has written them
+        self.coverage, self.attestations = (
+            load(name) if (OUTPUT / name).exists() else {}
+            for name in ("security_policy_history.json", "attestations_history.json")
+        )
         self.scan = load("scan.json")
         self.images = load("images.json")["images"]
         self.orgs = load("repos.json")["orgs"]
@@ -283,6 +342,8 @@ class Data:
         self.history = load("topics_history.json")  # day -> topic -> status -> number of repos
         with open(OUTPUT / "repos.csv", encoding="utf-8") as file:
             self.table = list(csv.DictReader(file))
+        with open(OUTPUT / "releases.csv", encoding="utf-8") as file:
+            self.releases = list(csv.DictReader(file))
         self.jupyter = {org.lower() for org in self.orgs}
 
     def users(self, name: str) -> set:
@@ -342,12 +403,13 @@ def repo_cells(data: Data, row: dict) -> list:
     return [
         data.cell(row["repo"]),
         row["kind"],
+        owner_link(row["owner"]),
         package(row["package"]),
         stats(row["package"], grouped(row["downloads/month"])),
-        grouped(row["dependents"]),
+        dependents(row["package"], grouped(row["dependents"])),
         image_cell(row["image"]),
         grouped(row["all-time pulls"]),
-        grouped(row["used in CI"]),
+        f"[{grouped(row['used in CI'])}](/{slug(row['repo'])}.md#details)" if row["used in CI"] else "",
         plain(row["live service"]),
         f"[{plain(row['security boundary'])}]{{.reason}}" if row["security boundary"] else "",
     ]
@@ -375,14 +437,16 @@ def package_table(data: Data, system: str, names) -> Table:
     found = [(name, p) for name, p in published(data, system) if name in names]
     rows = [
         [p["name"], data.repos[name]["org"], name, p["downloads_last_month"], p["dependents"], p["last_published"]]
+        + ([p.get("requires_python"), p.get("repo_requires_python")] if system == "PYPI" else [])
         for name, p in found
     ]
-    return Table(PACKAGE_HEADER, rows, [package_cells(system, row) for row in rows])
+    header = PACKAGE_HEADER + (["Requires-Python on PyPI", "Requires-Python in repo"] if system == "PYPI" else [])
+    return Table(header, rows, [package_cells(system, row) for row in rows])
 
 
 def package_cells(system: str, row: list) -> list:
     """A row of a package table with links to the package, its organization and its repo."""
-    name, org, repo, downloads, dependents, last_published = row
+    name, org, repo, downloads, dependents, last_published, *requires_python = row
     key = f"{system}:{name}"
     return [
         f"[{plain(name)}]({registry_url(key)})",
@@ -391,6 +455,7 @@ def package_cells(system: str, row: list) -> list:
         stats(key, n(downloads)),
         n(dependents),
         date(last_published),
+        *(plain(value) for value in requires_python),
     ]
 
 
@@ -408,6 +473,55 @@ def package_summary(data: Data) -> Table:
         )
     header = ["registry", "packages", "repositories", "organizations", "most downloaded", "downloads/month"]
     return Table(header, rows, cells)
+
+
+def semver_change(version: str) -> str:
+    """What a release is by semver: major, minor, patch or pre-release. Before 1.0, a new minor version is a major
+    release: 0.9.0 may break what 0.8 did."""
+    match = re.match(r"v?(\d+)(?:\.(\d+))?(?:\.(\d+))?(.*)", version)
+    if not match:
+        return ""
+    major, minor, patch = (int(part or 0) for part in match.groups()[:3])
+    rest = match[4]
+    # npm puts pre-releases after a hyphen (1.0.0-rc.1), PyPI right after the number (1.0.0rc1, 1.0.0.dev0)
+    if rest.startswith("-") or re.match(r"[._]?(a|b|c|rc|alpha|beta|pre|preview|dev)", rest, re.I):
+        return "pre-release"
+    if patch or rest:  # rest: a post release (1.2.0.post1) or a fourth number
+        return "patch"
+    return "minor" if major and minor else "major"
+
+
+def version_url(system: str, name: str, version: str) -> str:
+    if system == "PYPI":
+        return f"https://pypi.org/project/{quote(name, safe='')}/{quote(version, safe='')}/"
+    return f"https://www.npmjs.com/package/{quote(name, safe='@/')}/v/{quote(version, safe='')}"
+
+
+def notes_link(url: str) -> str:
+    """A link to release notes: a GitHub tag, whose page shows its release, or the changelog a package names."""
+    if not url.startswith(("https://", "http://")):  # the changelog link comes from the package's own metadata
+        return ""
+    text = "GitHub" if url.startswith("https://github.com/") and "/releases/tag/" in url else "changelog"
+    return f"[{text}]({quote(url, safe=":/?#&=%@+~,;!$*'")})"
+
+
+def release_table(releases: list[dict]) -> Table:
+    """The recent releases, newest first, as step 3 wrote them."""
+    rows, cells = [], []
+    for r in releases:
+        system, name, version = r["system"], r["package"], r["version"]
+        rows.append([r["date"], name, version, semver_change(version), REGISTRIES[system], r["notes"]])
+        cells.append(
+            [
+                date(r["date"]),
+                package(f"{system}:{name}"),
+                f"[{plain(version)}]({version_url(system, name, version)})",
+                rows[-1][3],
+                REGISTRIES[system],
+                notes_link(r["notes"]),
+            ]
+        )
+    return Table(RELEASE_HEADER, rows, cells)
 
 
 def image_path(image: dict) -> str:
@@ -459,47 +573,137 @@ def topic_counts(data: Data, topic: dict, names) -> Counter:
     return Counter(results[name]["status"] for name in names)
 
 
-def topic_summary(data: Data, names) -> Table:
-    """One row per topic: how many of these repos have each status."""
-    header = ["topic", "question", "done", "partial", "missing", "not applicable"]
+def in_scope(counts: Counter) -> int:
+    return counts["done"] + counts["partial"] + counts["missing"]
+
+
+COUNTS_HEADER = ["in scope", "done", "partial", "missing", "not applicable"]
+
+
+def count_values(counts: Counter) -> list[int]:
+    return [in_scope(counts), *(counts[status] for status in STATUSES)]
+
+
+def count_cells(counts: Counter, page: str, **scope) -> list[str]:
+    """The counts of count_values(), each linked to the repos it counts in the repository table of a topic page.
+
+    Not the n/a count: that table leaves those repos out.
+    """
+    statuses = [None, "done", "partial", "missing"]
+    linked = [
+        count_link(counts[status] if status else in_scope(counts), repos_href(page, **scope, status=status))
+        for status in statuses
+    ]
+    return [*linked, str(counts[NOT_APPLICABLE])]
+
+
+def progress(counts: Counter) -> int:
+    """The percentage of done repos among those the topic applies to. Rounded down, so 100 means finished.
+
+    A topic that applies to none of the repos has nothing left to do, so it is finished too.
+    """
+    total = in_scope(counts)
+    return counts["done"] * 100 // total if total else 100
+
+
+def progress_cell(counts: Counter) -> str:
+    """A bar of the done and partial repos, then the percentage done, or a check mark for a finished topic.
+
+    Raw HTML, since MyST drops a style attribute. The percentage stays in the text, which DataTables sorts by.
+    """
+    percent = progress(counts)
+    total = in_scope(counts)
+    partial = counts["partial"] * 100 / total if total else 0
+    title = f"{counts['done']} done, {counts['partial']} partial, {counts['missing']} missing"
+    classes = "topic-label topic-finished" if percent == 100 else "topic-label"
+    label = f'<span class="{classes}">{percent}%</span>'
+    return (
+        f'<span class="topic-progress" style="--done: {percent}%; --partial: {partial:.1f}%" title="{title}">'
+        f'<span class="topic-bar"></span>{label}</span>'
+    )
+
+
+def repos_href(page: str, **filters) -> str:
+    """A link to the repository table of a topic page, filtered by tables.js to what the query picks."""
+    query = urlencode({key: value for key, value in filters.items() if value}, quote_via=quote)
+    return f"{page}{'?' if query else ''}{query}#repositories"
+
+
+def count_link(count: int, href: str) -> str:
+    """A count that links to the repos it counts. Raw HTML, since a Sphinx link has no query."""
+    return f'<a href="{html.escape(href)}">{count}</a>' if count else str(count)
+
+
+def topic_summary(data: Data, names, scope: dict | None = None) -> Table:
+    """One row per topic: how far along it is, and how many of these repos have each status.
+
+    Each count links to those repos on the topic page. `scope`, like {"owner": "Jupyter Book"}, is what picks the
+    repos of an owner or organization page, which is one folder down; the topic then links there too.
+    """
+    scope = scope or {}
+    root = "../" if scope else ""
+    header = ["topic", "progress", "question", *COUNTS_HEADER]
     rows, cells = [], []
     for topic in data.topics:
         counts = topic_counts(data, topic, names)
-        rows.append([topic["title"], topic["question"], *(counts[status] for status in STATUSES)])
-        cells.append([f"[{plain(topic['title'])}](/topics/{topic['id']}.md)", plain(topic["question"]), *rows[-1][2:]])
+        rows.append([topic["title"], progress(counts), topic["question"], *count_values(counts)])
+        page = f"{root}topics/{topic['id']}.html"
+        if scope:
+            title = f'<a href="{html.escape(repos_href(page, **scope))}">{html.escape(topic["title"])}</a>'
+        else:
+            title = f"[{plain(topic['title'])}](/topics/{topic['id']}.md)"
+        cells.append([title, progress_cell(counts), plain(topic["question"]), *count_cells(counts, page, **scope)])
     return Table(header, rows, cells)
 
 
-def topic_org_table(data: Data, topic: dict) -> Table:
-    """The repos a topic applies to, by organization. The most left to do first."""
-    results = data.results[topic["id"]]
-    rows = []
-    for org in data.orgs:
-        counts = topic_counts(data, topic, [name for name in results if data.repos[name]["org"] == org])
-        applies = counts["done"] + counts["partial"] + counts["missing"]
-        if applies:
-            rows.append([org, applies, counts["done"], counts["partial"], counts["missing"]])
-    rows.sort(key=lambda row: (-(row[3] + row[4]), row[0]))
-    header = ["organization", "repos it applies to", "done", "partial", "missing"]
-    return Table(header, rows, [[org_link(row[0]), *row[1:]] for row in rows])
+def topic_group_table(data: Data, topic: dict, column: str) -> Table:
+    """The repos by organization or by owner. The most left to do first.
+
+    A group whose repos are all n/a is finished, like a topic that applies to none of the repos.
+    """
+    if column == "organization":
+        group, linked, param = (lambda repo: repo["org"]), org_link, "org"
+    else:
+        group, linked, param = (lambda repo: owner_of(repo) or NO_OWNER), owner_link, "owner"
+    groups = {}
+    for name in data.results[topic["id"]]:
+        groups.setdefault(group(data.repos[name]), []).append(name)
+    rows, cells = [], {}
+    for key, names in groups.items():
+        counts = topic_counts(data, topic, names)
+        rows.append([key, progress(counts), *count_values(counts)])
+        # tables.js filters the repository table on the text of its column, which `key` is.
+        cells[key] = [linked(key), progress_cell(counts), *count_cells(counts, "", **{param: key})]
+    rows.sort(key=lambda row: (-(row[4] + row[5]), row[0]))
+    header = [column, "progress", *COUNTS_HEADER]
+    if column == "organization" and topic.get("org_link"):
+        title, url = topic["org_link"]
+        header.append(title)
+        for row in rows:
+            row.append(url.format(org=row[0]))
+            cells[row[0]].append(f"[{plain(title)}]({row[-1]})")
+    return Table(header, rows, [cells[row[0]] for row in rows])
 
 
 def topic_repo_table(data: Data, topic: dict) -> Table:
     """The repos a topic applies to, most reached first."""
     results = data.results[topic["id"]]
     names = data.by_reach(name for name, answer in results.items() if answer["status"] != NOT_APPLICABLE)
-    header = ["repository", "organization", "status", "via", "downloads/month", "reason", "files"]
+    header = ["repository", "owner", "organization", "status", "via", "downloads/month", "reason", "files"]
     rows, cells = [], []
     for name in names:
         answer, repo = results[name], data.repos[name]
         via = ", ".join(answer["via"])
         downloads = repo["max_downloads_last_month"] if repo["top_package"] else ""
         evidence = "; ".join(answer["evidence"])
-        rows.append([name, repo["org"], answer["status"], via, downloads, answer["reason"], evidence])
+        rows.append(
+            [name, repo["owner"] or "", repo["org"], answer["status"], via, downloads, answer["reason"], evidence]
+        )
         files = ", ".join(file_link(data, name, path) for path in answer["evidence"])
         cells.append(
             [
                 data.cell(name),
+                owner_link(repo["owner"]),
                 org_link(repo["org"]),
                 status_chip(answer["status"]),
                 plain(via),
@@ -517,54 +721,154 @@ def topic_history_table(data: Data, topic: dict) -> Table:
     for day, topics in sorted(data.history.items()):
         counts = topics.get(topic["id"])  # a topic added later has nothing for the earlier days
         if counts and counts != last:
-            rows.append([day, *(counts[status] for status in STATUSES)])
+            rows.append([day, *count_values(Counter(counts))])
             last = counts
     rows.reverse()
-    header = ["date", "done", "partial", "missing", "not applicable"]
+    header = ["date", *COUNTS_HEADER]
     return Table(header, rows, [[date(row[0]), *row[1:]] for row in rows])
 
 
 def topic_page(data: Data, topic: dict) -> str:
     stem = f"topic-{topic['id']}"
     tables = {
-        "orgs": topic_org_table(data, topic),
+        "owners": topic_group_table(data, topic, "owner"),
+        "orgs": topic_group_table(data, topic, "organization"),
         "repos": topic_repo_table(data, topic),
         "history": topic_history_table(data, topic),
     }
     for part, table in tables.items():
         table.write(f"{stem}-{part}")
 
+    # The topic's counts as a plain Markdown table: one row needs no sorting or search.
     counts = topic_counts(data, topic, data.results[topic["id"]])
-    applies = counts["done"] + counts["partial"] + counts["missing"]
-    headline = (
-        f"It applies to {counted(applies, 'repository', 'repositories')}:"
-        f" {counts['done']} done, {counts['partial']} partial and {counts['missing']} missing."
-    )
-    if counts[NOT_APPLICABLE]:
-        not_applicable = counted(counts[NOT_APPLICABLE], "is not applicable", "are not applicable")
-        headline += f" {not_applicable} and left out of the tables."
+    header = ["progress", *COUNTS_HEADER]
+    # The page's own name, so that the link without a status drops the status the URL may already have.
+    cells = [progress_cell(counts), *count_cells(counts, f"{topic['id']}.html")]
+    status = "\n".join(f"| {' | '.join(row)} |" for row in [header, ["---"] * len(header), cells])
 
-    def table(part: str, by_org: bool) -> str:
-        return csv_table(f"{stem}-{part}", by_org) if len(tables[part]) else NO_ROWS
+    def table(part: str, **filters) -> str:
+        return csv_table(f"{stem}-{part}", **filters) if len(tables[part]) else NO_ROWS
 
     return TOPIC_PAGE.format(
         title=plain(topic["title"]),
         question=plain(topic["question"]),
-        headline=headline,
-        detection=plain(topic["detection"]),
-        legend="\n".join(f"- {status_chip(status)} {plain(topic['meanings'][status])}" for status in STATUSES),
-        orgs=table("orgs", False),
+        status=status,
+        # detection and status meanings are inlined so they can use markdown
+        detection=topic["detection"],
+        legend="\n".join(f"- {status_chip(status)} {topic['meanings'][status]}" for status in STATUSES),
+        owners=table("owners"),
+        orgs=table("orgs"),
         legend_of_kinds=LEGEND,
-        repos=table("repos", True),
-        history=table("history", False),
+        repos=table("repos", by_org=True, by_owner=True, by_status=True, download=True),
+        history=table("history"),
     )
+
+
+def pypi_packages(repo: dict) -> list[dict]:
+    return [
+        {
+            "name": p["name"],
+            "published": p["latest_published"],
+            "downloads": p["downloads_last_month"],
+            "archived": p.get("archived", False),
+            "attested": p.get("attested"),
+            "oldest_python": p.get("oldest_python"),
+            "repo_oldest_python": p.get("repo_oldest_python"),
+        }
+        for p in repo["packages"]
+        if p["system"] == "PYPI"
+    ]
+
+
+def organizations(data: Data) -> list[dict]:
+    """Which orgs have a SECURITY.md in their .github repo, and which of their repos have one of their own."""
+
+    def policy(name):
+        return (data.scan.get(name, {}).get("security_policy") or {}).get("path")
+
+    found = []
+    for org in data.orgs:
+        names = [name for name, repo in data.repos.items() if repo["org"] == org]
+        if names:
+            github = f"{org}/.github"
+            own = [{"repo": name, "path": policy(name)} for name in names if name != github and policy(name)]
+            entry = {"name": org, "repos": len(names), "dot_github": github in names, "security_policy": policy(github)}
+            found.append(entry | {"own": own})
+    return found
+
+
+def npm_packages(repo: dict) -> list[dict]:
+    return [
+        {
+            "name": p["name"],
+            "published": p.get("latest_published"),
+            "downloads": p.get("downloads_last_month") or 0,
+            # data from before step 3 recorded it: trusted publishing from a public repo adds provenance
+            "attested": p.get("attested", p.get("trusted_publishing")),
+            "trusted_publishing": p.get("trusted_publishing"),
+            "deprecated": p.get("deprecated", False),
+        }
+        for p in repo["packages"]
+        if p["system"] == "NPM"
+    ]
+
+
+def topic_json(data: Data, topic: dict) -> dict:
+    """The repos a topic applies to, and apart from them those it doesn't, for jupyter.org, which has its own wording
+    for done, partial and neither.
+
+    Pages there depend on these names, so only add to them.
+    """
+    results = data.results[topic["id"]]
+    history = topic_history_table(data, topic)
+    repos, not_applicable = [], []
+    for name in data.by_reach(results):
+        repo, answer = data.repos[name], results[name]
+        (not_applicable if answer["status"] == NOT_APPLICABLE else repos).append(
+            {
+                "repo": name,
+                "owner": repo["owner"],
+                "downloads": repo["max_downloads_last_month"] if repo["top_package"] else None,
+                "commit": repo["content"]["commit"],
+                "done": answer["status"] == "done",
+                "partial": answer["status"] == "partial",
+                **{key: answer[key] for key in ["via", "reason", "evidence"]},
+                "tested_python": repo["content"]["workflows"].get("tested_python"),
+                "last_commit": repo["content"].get("last_commit"),
+                "ci": repo.get("ci"),
+                "pypi_publishing": pypi_publishing(repo["content"]["workflows"]),
+                "packages": pypi_packages(repo),
+                "npm_packages": npm_packages(repo),
+            }
+        )
+    return {
+        "updated": max(data.history),
+        "repos": repos,
+        "not_applicable": not_applicable,
+        "archived_repos": [
+            {
+                "repo": repo["full_name"],
+                "owner": repo["owner"],
+                "packages": pypi_packages(repo),
+                "npm_packages": npm_packages(repo),
+            }
+            for repo in data.archived
+        ],
+        "history": [dict(zip(history.header, row)) for row in history.rows],
+        "organizations": organizations(data),
+        "coverage": [{"date": day, **counted} for day, counted in data.coverage.items()],
+        "attestations": [{"date": day, **counted} for day, counted in data.attestations.items()],
+    }
 
 
 def topic_pages(data: Data):
     shutil.rmtree(DOCS / "topics", ignore_errors=True)
     (DOCS / "topics").mkdir()
+    (GENERATED / "extra" / "topics").mkdir(parents=True)
     for topic in data.topics:
         (DOCS / "topics" / f"{topic['id']}.md").write_text(topic_page(data, topic), encoding="utf-8")
+        text = json.dumps(topic_json(data, topic), ensure_ascii=False)
+        (GENERATED / "extra" / "topics" / f"{topic['id']}.json").write_text(text, encoding="utf-8")
     pages = "\n".join(f"topics/{topic['id']}" for topic in data.topics)
     (GENERATED / "topics-toctree.md").write_text(f"```{{toctree}}\n:hidden:\n\n{pages}\n```\n", encoding="utf-8")
 
@@ -582,63 +886,82 @@ def repo_topics(data: Data, name: str) -> str:
     return "\n".join(lines)
 
 
-def csv_table(stem: str, by_org: bool) -> str:
-    """The Markdown for a sortable table whose rows are in <stem>.csv, with a link to download them.
+def csv_table(
+    stem: str, by_org: bool = False, by_owner: bool = False, by_status: bool = False, download: bool = False
+) -> str:
+    """The Markdown for a sortable table whose rows are in <stem>.csv.
 
-    `by_org`: the table has an organization column, which gets a filter.
+    `by_org`, `by_owner`, `by_status`: the table's organization, owner or status column gets a filter. `download`: a
+    link to download the rows comes first. Only the repository tables have one: the others are short summaries.
     """
-    classes = "sphinx-datatable" + (" filter-by-org" if by_org else "")
-    return (
-        f"{{download}}`Download CSV </_generated/downloads/{stem}.csv>`\n\n"
-        f"```{{csv-table}}\n:file: /_generated/{stem}.csv\n:header-rows: 1\n:class: {classes}\n```"
-    )
+    filters = {"filter-by-org": by_org, "filter-by-owner": by_owner, "filter-by-status": by_status}
+    classes = " ".join(["sphinx-datatable", *(cls for cls, on in filters.items() if on)])
+    link = f"{{download}}`Download Full CSV </_generated/downloads/{stem}.csv>`\n\n" if download else ""
+    return f"{link}```{{csv-table}}\n:file: /_generated/{stem}.csv\n:header-rows: 1\n:class: {classes}\n```"
 
 
 def sections(
-    scope: str, topics: Table, software: Table, docs: Table, packages: dict, images: Table, by_org: bool
+    scope: str,
+    topics: Table,
+    software: Table,
+    docs: Table,
+    packages: dict,
+    images: Table,
+    by_org: bool,
+    by_owner: bool = False,
 ) -> str:
     """The sections of a page: security topics, repositories, packages (a table per registry) and images.
 
     `packages` maps a registry's title to its table. A table with no rows is left out, and so is a section with no
     table. With more than one section, a line of links to them comes first. `by_org`: the package and image tables
-    have an organization column.
+    have an organization column. `by_owner`: the repository tables get an owner filter.
     """
-    groups = [  # (title, note, whether its tables are filtered by organization, [(subtitle, table stem, table)])
-        ("Security topics", TOPICS_NOTE, False, [(None, f"{scope}-topics", topics)]),
+    groups = [  # (title, note, the options of its tables, [(subtitle, table stem, table)])
+        ("Security topics", TOPICS_NOTE, {}, [(None, f"{scope}-topics", topics)]),
         (
             "Repositories",
             LEGEND,
-            False,
+            {"by_owner": by_owner, "download": True},
             [("Software", f"{scope}-repos", software), ("Documentation and examples", f"{scope}-docs", docs)],
         ),
         (
             "Packages",
             DOWNLOADS_NOTE,
-            by_org,
+            {"by_org": by_org},
             [(title, f"{scope}-{title.lower()}", table) for title, table in packages.items()],
         ),
-        ("Images", IMAGES_NOTE, by_org, [(None, f"{scope}-images", images)]),
+        ("Images", IMAGES_NOTE, {"by_org": by_org}, [(None, f"{scope}-images", images)]),
     ]
     links, parts = [], []
-    for title, note, filtered, tables in groups:
+    for title, note, filters, tables in groups:
         tables = [(subtitle, stem, table) for subtitle, stem, table in tables if len(table)]
         if tables:
             links.append(f"[{title} ({sum(len(table) for _, _, table in tables)})](#{title.lower().replace(' ', '-')})")
             blocks = [
-                f"### {subtitle}\n\n{csv_table(stem, filtered)}" if subtitle else csv_table(stem, filtered)
+                f"### {subtitle}\n\n{csv_table(stem, **filters)}" if subtitle else csv_table(stem, **filters)
                 for subtitle, stem, _ in tables
             ]
             parts.append(f"## {title}\n\n{note}\n\n" + "\n\n".join(blocks))
     return "\n\n".join(([" · ".join(links)] if len(links) > 1 else []) + parts)
 
 
-def write_tables(data: Data, scope: str, names: list[str], images: list[dict], by_org: bool) -> str:
+def write_tables(
+    data: Data,
+    scope: str,
+    names: list[str],
+    images: list[dict],
+    by_org: bool,
+    by_owner: bool = True,
+    topic_scope: dict | None = None,
+) -> str:
     """Writes the tables of a page that lists repositories, their packages and images. Returns its sections.
 
     `names` are the repositories of the page. Without `by_org`, the tables of packages and images
     leave out the organization column, which is the same on every row of an organization's page.
+    `by_owner`: the repository tables get an owner filter, which an owner's page has no use for.
+    `topic_scope`: see topic_summary().
     """
-    topics = topic_summary(data, names)
+    topics = topic_summary(data, names, topic_scope)
     software = repo_table(data, [name for name in names if not data.out_of_the_way(name)])
     docs = docs_table(data, [name for name in names if data.out_of_the_way(name)])
     packages = {title: package_table(data, system, names) for system, title in REGISTRIES.items()}
@@ -653,7 +976,7 @@ def write_tables(data: Data, scope: str, names: list[str], images: list[dict], b
     for title, table in packages.items():
         table.write(f"{scope}-{title.lower()}")
     images.write(f"{scope}-images")
-    return sections(scope, topics, software, docs, packages, images, by_org)
+    return sections(scope, topics, software, docs, packages, images, by_org, by_owner)
 
 
 def image_item(image: dict) -> str:
@@ -715,6 +1038,7 @@ def repo_page(data: Data, name: str) -> str:
         commit=repo["content"]["commit"][:7],
         sha=repo["content"]["commit"],
         fork=" · fork" if repo["is_fork"] else "",
+        owner=f"owned by {owner_link(owner_of(repo))}" if owner_of(repo) else NO_OWNER,
         packages="; ".join(
             f"{package(p['system'] + ':' + p['name'])}, {stats(p['system'] + ':' + p['name'], n(p['downloads_last_month']))} downloads/month,"
             f" {n(p['dependents'])} dependents, last published {p['last_published'] or 'unknown'}"
@@ -764,7 +1088,7 @@ def org_pages(data: Data) -> Table:
             rows[org] = [org, 0, 0, len(org_images), 0, 0, 0, "", ""]
             cells[org] = [plain(org), *rows[org][1:]]
             continue
-        body = write_tables(data, org, names, org_images, by_org=False)
+        body = write_tables(data, org, names, org_images, by_org=False, topic_scope={"org": org})
         (DOCS / "orgs" / org).mkdir(parents=True)
         for name in names:
             (DOCS / f"{slug(name)}.md").write_text(repo_page(data, name), encoding="utf-8")
@@ -790,7 +1114,18 @@ def org_pages(data: Data) -> Table:
             top["top_package"],
             top["max_downloads_last_month"] if top["top_package"] else "",
         ]
-        cells[org] = [org_link(org), *rows[org][1:7], package(top["top_package"]), data.downloads(names[0])]
+        page = f"orgs/{org}.html"
+        cells[org] = [
+            org_link(org),
+            count_link(counts["repos"], repos_href(page)),
+            count_link(counts["packaged"], repos_href(page, has="package")),
+            count_link(len(org_images), f"{page}#images"),
+            count_link(counts["boundaries"], repos_href(page, has="security boundary")),
+            count_link(counts["services"], repos_href(page, has="live service")),
+            counts["tokens"],  # the repository tables have no column of tokens to filter by
+            package(top["top_package"]),
+            data.downloads(names[0]),
+        ]
     # By their most installed package, then by size. The sidebar lists them in the same order.
     order = sorted(rows, key=lambda org: (-top_downloads.get(org, 0), -rows[org][1]))
     pages = "\n".join(f"orgs/{org}" for org in order if rows[org][1])
@@ -809,6 +1144,50 @@ def org_pages(data: Data) -> Table:
     return Table(header, [rows[org] for org in order], [cells[org] for org in order])
 
 
+def owner_pages(data: Data) -> Table:
+    """A page per owner, with the sections of an organization page for the repos it owns. Returns the table of owners."""
+    shutil.rmtree(DOCS / "owners", ignore_errors=True)
+    (DOCS / "owners").mkdir()
+    owners = Counter(owner_of(repo) for repo in data.repos.values())
+    owners.pop(None, None)
+    order = [owner for owner, _ in owners.most_common()]
+    rows, cells = [], []
+    for owner in order:
+        names = data.by_reach(name for name, repo in data.repos.items() if owner_of(repo) == owner)
+        images = [image for image in data.images if image["repo"] in names]
+        body = write_tables(
+            data,
+            f"owner-{owner_slug(owner)}",
+            names,
+            images,
+            by_org=True,
+            by_owner=False,
+            topic_scope={"owner": owner},
+        )
+        counts = tally(data, names)
+        page = OWNER_PAGE.format(title=plain(owner), summary=summary_sentence(plain(owner), counts), body=body)
+        (DOCS / "owners" / f"{owner_slug(owner)}.md").write_text(page, encoding="utf-8")
+        orgs = sorted({data.repos[name]["org"] for name in names})
+        rows.append(
+            [owner, counts["repos"], ", ".join(orgs), counts["packaged"], counts["boundaries"], counts["services"]]
+        )
+        page = f"owners/{owner_slug(owner)}.html"
+        cells.append(
+            [
+                owner_link(owner),
+                count_link(counts["repos"], repos_href(page)),
+                ", ".join(map(org_link, orgs)),
+                count_link(counts["packaged"], repos_href(page, has="package")),
+                count_link(counts["boundaries"], repos_href(page, has="security boundary")),
+                count_link(counts["services"], repos_href(page, has="live service")),
+            ]
+        )
+    pages = "\n".join(f"owners/{owner_slug(owner)}" for owner in order)
+    (GENERATED / "owners-toctree.md").write_text(f"```{{toctree}}\n:hidden:\n\n{pages}\n```\n", encoding="utf-8")
+    header = ["owner", "repos", "organizations", "publish a package", "security boundaries", "live services"]
+    return Table(header, rows, cells)
+
+
 def build() -> dict:
     shutil.rmtree(GENERATED, ignore_errors=True)
     GENERATED.mkdir()
@@ -817,6 +1196,7 @@ def build() -> dict:
 
     # Organizations, with a page per organization and repository
     org_pages(data).write("orgs")
+    owner_pages(data).write("owners")
     topic_pages(data)
 
     # All organizations: the home page, whose package and image tables the pages of packages and images show too
@@ -827,5 +1207,6 @@ def build() -> dict:
 
     # Published packages: a summary of the registries
     package_summary(data).write("packages")
+    release_table(data.releases).write("releases")
 
     return {"downloads_note": DOWNLOADS_NOTE, "images_note": IMAGES_NOTE}

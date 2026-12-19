@@ -40,6 +40,43 @@ def test_a_pypi_release_is_attested_only_if_every_file_is(monkeypatch):
         "https://pypi.org/integrity/a/1.0/a.whl/provenance": {"attestation_bundles": []},
     }
     monkeypatch.setattr(packages, "fetch_json", lambda url, delay=0: answers.get(url))  # PyPI answers 404 otherwise
-    assert packages.publishing("PYPI", "a") == {"attested": False, "requires_python": None}
+    assert packages.publishing("PYPI", "a") == {"archived": False, "attested": False, "requires_python": None}
+    simple = "https://pypi.org/simple/a/?format=application/vnd.pypi.simple.v1+json"
+    answers[simple] = {"project-status": {"status": "archived"}}
+    assert packages.publishing("PYPI", "a")["archived"] is True
     answers["https://pypi.org/integrity/a/1.0/a.zip/provenance"] = {"attestation_bundles": []}
     assert packages.publishing("PYPI", "a")["attested"] is True
+
+
+def test_npm_bulk_downloads_asks_128_names_at_a_time(monkeypatch):
+    names = [f"p{i}" for i in range(129)]
+    asked = []
+
+    def fetch_json(url, delay=0):
+        batch = url.rsplit("/", 1)[1].split(",")
+        asked.append(len(batch))
+        if len(batch) == 1:  # npm's answer for a single name
+            return {"package": batch[0], "downloads": 7}
+        return {name: None if name == "p3" else {"package": name, "downloads": 5} for name in batch}
+
+    monkeypatch.setattr(packages, "fetch_json", fetch_json)
+    counts = packages.npm_bulk_downloads(names)
+    assert asked == [128, 1]
+    assert counts["p0"] == 5 and counts["p3"] is None and counts["p128"] == 7
+
+
+def test_each_download_count_is_fetched_again_once_a_week():
+    previous = {"accepted": [{"system": "PYPI", "name": "traitlets", "downloads_last_month": 5}]}
+    assert sum(bool(packages.reused_downloads(previous, day)) for day in range(7)) == 6
+
+
+def test_release_notes_are_the_tag_of_the_version_in_any_usual_form():
+    def notes(name, version, tags):
+        return packages.notes_url("o/r", name, version, tags, "https://changelog")
+
+    assert notes("jupyterlab", "4.7.0", ["v4.6.0", "v4.7.0"]) == "https://github.com/o/r/releases/tag/v4.7.0"
+    assert notes("@jupyterlab/services", "7.7.0", ["@jupyterlab/services@7.7.0"]).endswith(
+        "/tag/%40jupyterlab%2Fservices%407.7.0"
+    )
+    assert notes("jupyter_server", "2.1.0", ["jupyter-server-v2.1.0"]).endswith("/tag/jupyter-server-v2.1.0")
+    assert notes("jupyterlab", "4.7.0", ["v4.7.0rc1"]) == "https://changelog"  # no tag: the package's changelog

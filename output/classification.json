@@ -608,13 +608,6 @@
     "security_boundary": null,
     "model": "deepseek-v4-pro"
   },
-  "jupyter-book/myst-plugins": {
-    "rationale": "The repo contains a collection of MyST plugins in the plugins/ directory, each with .mjs files, and the README lists plugins and embed links.",
-    "kind": "package",
-    "deploys_live_service": null,
-    "security_boundary": null,
-    "model": "deepseek-v4-pro"
-  },
   "jupyter-book/myst-theme": {
     "rationale": "The repository contains NPM packages (published under @myst-theme) and React/Remix theme components for rendering MyST content, as evidenced by package.json and published packages like @myst-theme/providers.",
     "kind": "package",
@@ -1700,13 +1693,6 @@
     "security_boundary": null,
     "model": "deepseek-v4-pro"
   },
-  "jupytercon/2020-widgets-tutorial": {
-    "rationale": "Contains many tutorial notebooks (e.g., notebooks/01.Basics/*.ipynb) and a README describing installation for a JupyterCon 2020 tutorial.",
-    "kind": "example",
-    "deploys_live_service": null,
-    "security_boundary": null,
-    "model": "deepseek-v4-pro"
-  },
   "jupytercon/2020-willingc": {
     "rationale": "This repository contains tutorial materials for a JupyterCon 2020 section on open-source governance, including notebooks, slides, and images, with a CI workflow that publishes the content as a website.",
     "kind": "documentation",
@@ -1739,20 +1725,6 @@
     "rationale": "Repository is the JupyterCon 2020 website, a Nuxt.js project with Vue components and static assets, deployed via GitHub Pages action.",
     "kind": "documentation",
     "deploys_live_service": "jupytercon.com",
-    "security_boundary": null,
-    "model": "deepseek-v4-pro"
-  },
-  "jupytercon/jupytercon2025-developingextensions": {
-    "rationale": "The repository contains workshop materials, a website with .md files, and a CI workflow deploying to GitHub Pages, indicating its primary purpose is documentation/tutorial.",
-    "kind": "documentation",
-    "deploys_live_service": "JupyterCon 2025 workshop website",
-    "security_boundary": null,
-    "model": "deepseek-v4-pro"
-  },
-  "jupytercon/jupytercon2025-developingextensions-demo": {
-    "rationale": "The repository is a JupyterLab extension with installable Python and NPM packages named 'jupytercon2025_extension_workshop', as shown in README and setup files.",
-    "kind": "package",
-    "deploys_live_service": null,
     "security_boundary": null,
     "model": "deepseek-v4-pro"
   },
@@ -3012,6 +2984,13 @@
   "jupyter-server/server-side-documents": {
     "rationale": "The repository only contains a README file with the text '# server-side-documents', no software, deployment, or CI workflows.",
     "kind": "documentation",
+    "deploys_live_service": null,
+    "security_boundary": null,
+    "model": "deepseek-v4-pro"
+  },
+  "jupyter/security-inventory": {
+    "rationale": "Repository is a tool that inventories and classifies Jupyter repositories for security metrics, with scripts, docs, and CI.",
+    "kind": "tooling",
     "deploys_live_service": null,
     "security_boundary": null,
     "model": "deepseek-v4-pro"

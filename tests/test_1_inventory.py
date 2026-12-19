@@ -8,15 +8,30 @@ inventory = importlib.import_module("1_inventory")  # names starting with a digi
 
 
 def test_public_repos_keeps_what_the_other_steps_need(monkeypatch):
-    # What `gh repo list` prints, so the test doesn't need GitHub.
+    # What `gh repo list` and `gh api orgs/jupyter/repos --jq ...` print, so the test doesn't need GitHub.
     listing = [
         {"nameWithOwner": "jupyter/notebook", "description": "", "isFork": False, "isEmpty": False},
         {"nameWithOwner": "jupyter/new-idea", "description": "", "isFork": False, "isEmpty": True},
     ]
-    monkeypatch.setattr(
-        inventory.subprocess, "run", lambda *args, **kwargs: SimpleNamespace(stdout=json.dumps(listing))
-    )
+    owners = '["jupyter/notebook","notebook-council"]\n["jupyter/new-idea",null]\n'
+
+    ci = '["jupyter/notebook","SUCCESS"]\n["jupyter/new-idea",null]\n'
+
+    def run(command, **kwargs):
+        if command[1] == "repo":
+            return SimpleNamespace(stdout=json.dumps(listing))
+        return SimpleNamespace(stdout=ci if command[2] == "graphql" else owners, returncode=0)
+
+    monkeypatch.setattr(inventory.subprocess, "run", run)
 
     assert inventory.public_repos("jupyter") == [
-        {"full_name": "jupyter/notebook", "org": "jupyter", "name": "notebook", "description": None, "is_fork": False},
+        {
+            "full_name": "jupyter/notebook",
+            "org": "jupyter",
+            "name": "notebook",
+            "description": None,
+            "is_fork": False,
+            "owner": "notebook-council",
+            "ci": "success",
+        },
     ]

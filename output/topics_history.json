@@ -456,5 +456,1063 @@
       "missing": 130,
       "n/a": 294
     }
+  },
+  "2026-11-18": {
+    "zizmor": {
+      "done": 24,
+      "partial": 4,
+      "missing": 249,
+      "n/a": 154
+    },
+    "security-policy": {
+      "done": 94,
+      "partial": 2,
+      "missing": 53,
+      "n/a": 282
+    },
+    "pypi-attestations": {
+      "done": 28,
+      "partial": 1,
+      "missing": 108,
+      "n/a": 294
+    },
+    "npm-trusted-publishing": {
+      "done": 28,
+      "partial": 3,
+      "missing": 21,
+      "n/a": 379
+    },
+    "supported-python": {
+      "done": 7,
+      "partial": 0,
+      "missing": 130,
+      "n/a": 294
+    }
+  },
+  "2026-11-19": {
+    "zizmor": {
+      "done": 24,
+      "partial": 4,
+      "missing": 249,
+      "n/a": 154
+    },
+    "security-policy": {
+      "done": 94,
+      "partial": 2,
+      "missing": 53,
+      "n/a": 282
+    },
+    "pypi-attestations": {
+      "done": 28,
+      "partial": 1,
+      "missing": 108,
+      "n/a": 294
+    },
+    "npm-trusted-publishing": {
+      "done": 28,
+      "partial": 3,
+      "missing": 21,
+      "n/a": 379
+    },
+    "supported-python": {
+      "done": 7,
+      "partial": 0,
+      "missing": 130,
+      "n/a": 294
+    },
+    "owner": {
+      "done": 431,
+      "partial": 0,
+      "missing": 0,
+      "n/a": 0
+    }
+  },
+  "2026-11-20": {
+    "zizmor": {
+      "done": 24,
+      "partial": 4,
+      "missing": 250,
+      "n/a": 154
+    },
+    "security-policy": {
+      "done": 95,
+      "partial": 1,
+      "missing": 53,
+      "n/a": 283
+    },
+    "pypi-attestations": {
+      "done": 30,
+      "partial": 1,
+      "missing": 106,
+      "n/a": 295
+    },
+    "npm-trusted-publishing": {
+      "done": 28,
+      "partial": 3,
+      "missing": 21,
+      "n/a": 380
+    },
+    "supported-python": {
+      "done": 9,
+      "partial": 0,
+      "missing": 128,
+      "n/a": 295
+    },
+    "owner": {
+      "done": 431,
+      "partial": 0,
+      "missing": 1,
+      "n/a": 0
+    }
+  },
+  "2026-11-21": {
+    "zizmor": {
+      "done": 24,
+      "partial": 4,
+      "missing": 250,
+      "n/a": 154
+    },
+    "security-policy": {
+      "done": 95,
+      "partial": 1,
+      "missing": 53,
+      "n/a": 283
+    },
+    "pypi-attestations": {
+      "done": 30,
+      "partial": 1,
+      "missing": 106,
+      "n/a": 295
+    },
+    "npm-trusted-publishing": {
+      "done": 28,
+      "partial": 3,
+      "missing": 21,
+      "n/a": 380
+    },
+    "supported-python": {
+      "done": 9,
+      "partial": 0,
+      "missing": 128,
+      "n/a": 295
+    },
+    "owner": {
+      "done": 431,
+      "partial": 0,
+      "missing": 1,
+      "n/a": 0
+    }
+  },
+  "2026-11-22": {
+    "zizmor": {
+      "done": 24,
+      "partial": 4,
+      "missing": 250,
+      "n/a": 154
+    },
+    "security-policy": {
+      "done": 95,
+      "partial": 1,
+      "missing": 53,
+      "n/a": 283
+    },
+    "pypi-attestations": {
+      "done": 31,
+      "partial": 1,
+      "missing": 105,
+      "n/a": 295
+    },
+    "npm-trusted-publishing": {
+      "done": 28,
+      "partial": 3,
+      "missing": 21,
+      "n/a": 380
+    },
+    "supported-python": {
+      "done": 10,
+      "partial": 0,
+      "missing": 127,
+      "n/a": 295
+    },
+    "owner": {
+      "done": 431,
+      "partial": 0,
+      "missing": 1,
+      "n/a": 0
+    }
+  },
+  "2026-11-23": {
+    "zizmor": {
+      "done": 24,
+      "partial": 4,
+      "missing": 250,
+      "n/a": 154
+    },
+    "security-policy": {
+      "done": 95,
+      "partial": 1,
+      "missing": 53,
+      "n/a": 283
+    },
+    "pypi-attestations": {
+      "done": 31,
+      "partial": 1,
+      "missing": 105,
+      "n/a": 295
+    },
+    "npm-trusted-publishing": {
+      "done": 28,
+      "partial": 3,
+      "missing": 21,
+      "n/a": 380
+    },
+    "supported-python": {
+      "done": 10,
+      "partial": 0,
+      "missing": 127,
+      "n/a": 295
+    },
+    "owner": {
+      "done": 431,
+      "partial": 0,
+      "missing": 1,
+      "n/a": 0
+    }
+  },
+  "2026-11-25": {
+    "zizmor": {
+      "done": 24,
+      "partial": 4,
+      "missing": 250,
+      "n/a": 154
+    },
+    "security-policy": {
+      "done": 95,
+      "partial": 1,
+      "missing": 53,
+      "n/a": 283
+    },
+    "pypi-attestations": {
+      "done": 32,
+      "partial": 1,
+      "missing": 104,
+      "n/a": 295
+    },
+    "npm-trusted-publishing": {
+      "done": 28,
+      "partial": 3,
+      "missing": 21,
+      "n/a": 380
+    },
+    "supported-python": {
+      "done": 10,
+      "partial": 1,
+      "missing": 126,
+      "n/a": 295
+    },
+    "owner": {
+      "done": 432,
+      "partial": 0,
+      "missing": 0,
+      "n/a": 0
+    },
+    "pull-request-target": {
+      "done": 233,
+      "partial": 1,
+      "missing": 44,
+      "n/a": 154
+    }
+  },
+  "2026-11-27": {
+    "zizmor": {
+      "done": 24,
+      "partial": 4,
+      "missing": 250,
+      "n/a": 154
+    },
+    "security-policy": {
+      "done": 95,
+      "partial": 1,
+      "missing": 53,
+      "n/a": 283
+    },
+    "pypi-attestations": {
+      "done": 33,
+      "partial": 1,
+      "missing": 103,
+      "n/a": 295
+    },
+    "npm-trusted-publishing": {
+      "done": 28,
+      "partial": 3,
+      "missing": 21,
+      "n/a": 380
+    },
+    "supported-python": {
+      "done": 10,
+      "partial": 1,
+      "missing": 126,
+      "n/a": 295
+    },
+    "owner": {
+      "done": 432,
+      "partial": 0,
+      "missing": 0,
+      "n/a": 0
+    },
+    "pull-request-target": {
+      "done": 233,
+      "partial": 1,
+      "missing": 44,
+      "n/a": 154
+    }
+  },
+  "2026-11-28": {
+    "zizmor": {
+      "done": 24,
+      "partial": 4,
+      "missing": 250,
+      "n/a": 154
+    },
+    "security-policy": {
+      "done": 95,
+      "partial": 1,
+      "missing": 53,
+      "n/a": 283
+    },
+    "pypi-attestations": {
+      "done": 33,
+      "partial": 1,
+      "missing": 103,
+      "n/a": 295
+    },
+    "npm-trusted-publishing": {
+      "done": 28,
+      "partial": 3,
+      "missing": 21,
+      "n/a": 380
+    },
+    "supported-python": {
+      "done": 11,
+      "partial": 1,
+      "missing": 125,
+      "n/a": 295
+    },
+    "owner": {
+      "done": 432,
+      "partial": 0,
+      "missing": 0,
+      "n/a": 0
+    },
+    "pull-request-target": {
+      "done": 237,
+      "partial": 1,
+      "missing": 40,
+      "n/a": 154
+    }
+  },
+  "2026-11-29": {
+    "zizmor": {
+      "done": 24,
+      "partial": 4,
+      "missing": 250,
+      "n/a": 154
+    },
+    "security-policy": {
+      "done": 95,
+      "partial": 1,
+      "missing": 53,
+      "n/a": 283
+    },
+    "pypi-attestations": {
+      "done": 33,
+      "partial": 1,
+      "missing": 103,
+      "n/a": 295
+    },
+    "npm-trusted-publishing": {
+      "done": 28,
+      "partial": 3,
+      "missing": 21,
+      "n/a": 380
+    },
+    "supported-python": {
+      "done": 11,
+      "partial": 1,
+      "missing": 125,
+      "n/a": 295
+    },
+    "owner": {
+      "done": 432,
+      "partial": 0,
+      "missing": 0,
+      "n/a": 0
+    },
+    "pull-request-target": {
+      "done": 237,
+      "partial": 1,
+      "missing": 40,
+      "n/a": 154
+    }
+  },
+  "2026-12-01": {
+    "zizmor": {
+      "done": 24,
+      "partial": 4,
+      "missing": 250,
+      "n/a": 154
+    },
+    "security-policy": {
+      "done": 95,
+      "partial": 1,
+      "missing": 53,
+      "n/a": 283
+    },
+    "pypi-attestations": {
+      "done": 33,
+      "partial": 1,
+      "missing": 103,
+      "n/a": 295
+    },
+    "npm-trusted-publishing": {
+      "done": 28,
+      "partial": 3,
+      "missing": 21,
+      "n/a": 380
+    },
+    "supported-python": {
+      "done": 11,
+      "partial": 1,
+      "missing": 125,
+      "n/a": 295
+    },
+    "owner": {
+      "done": 432,
+      "partial": 0,
+      "missing": 0,
+      "n/a": 0
+    },
+    "pull-request-target": {
+      "done": 237,
+      "partial": 1,
+      "missing": 40,
+      "n/a": 154
+    }
+  },
+  "2026-12-02": {
+    "zizmor": {
+      "done": 24,
+      "partial": 4,
+      "missing": 249,
+      "n/a": 154
+    },
+    "security-policy": {
+      "done": 95,
+      "partial": 1,
+      "missing": 53,
+      "n/a": 282
+    },
+    "pypi-attestations": {
+      "done": 33,
+      "partial": 1,
+      "missing": 103,
+      "n/a": 294
+    },
+    "npm-trusted-publishing": {
+      "done": 28,
+      "partial": 3,
+      "missing": 21,
+      "n/a": 379
+    },
+    "supported-python": {
+      "done": 11,
+      "partial": 1,
+      "missing": 125,
+      "n/a": 294
+    },
+    "owner": {
+      "done": 431,
+      "partial": 0,
+      "missing": 0,
+      "n/a": 0
+    },
+    "pull-request-target": {
+      "done": 236,
+      "partial": 2,
+      "missing": 39,
+      "n/a": 154
+    }
+  },
+  "2026-12-04": {
+    "zizmor": {
+      "done": 25,
+      "partial": 4,
+      "missing": 246,
+      "n/a": 154
+    },
+    "security-policy": {
+      "done": 95,
+      "partial": 1,
+      "missing": 53,
+      "n/a": 280
+    },
+    "pypi-attestations": {
+      "done": 33,
+      "partial": 1,
+      "missing": 103,
+      "n/a": 292
+    },
+    "npm-trusted-publishing": {
+      "done": 28,
+      "partial": 3,
+      "missing": 21,
+      "n/a": 377
+    },
+    "supported-python": {
+      "done": 12,
+      "partial": 1,
+      "missing": 124,
+      "n/a": 292
+    },
+    "owner": {
+      "done": 429,
+      "partial": 0,
+      "missing": 0,
+      "n/a": 0
+    },
+    "pull-request-target": {
+      "done": 236,
+      "partial": 2,
+      "missing": 37,
+      "n/a": 154
+    }
+  },
+  "2026-12-05": {
+    "zizmor": {
+      "done": 26,
+      "partial": 4,
+      "missing": 245,
+      "n/a": 154
+    },
+    "security-policy": {
+      "done": 95,
+      "partial": 1,
+      "missing": 53,
+      "n/a": 280
+    },
+    "pypi-attestations": {
+      "done": 35,
+      "partial": 1,
+      "missing": 101,
+      "n/a": 292
+    },
+    "npm-trusted-publishing": {
+      "done": 28,
+      "partial": 3,
+      "missing": 21,
+      "n/a": 377
+    },
+    "supported-python": {
+      "done": 12,
+      "partial": 1,
+      "missing": 124,
+      "n/a": 292
+    },
+    "owner": {
+      "done": 429,
+      "partial": 0,
+      "missing": 0,
+      "n/a": 0
+    },
+    "pull-request-target": {
+      "done": 236,
+      "partial": 2,
+      "missing": 37,
+      "n/a": 154
+    }
+  },
+  "2026-12-06": {
+    "zizmor": {
+      "done": 26,
+      "partial": 4,
+      "missing": 245,
+      "n/a": 154
+    },
+    "security-policy": {
+      "done": 95,
+      "partial": 1,
+      "missing": 53,
+      "n/a": 280
+    },
+    "pypi-attestations": {
+      "done": 35,
+      "partial": 1,
+      "missing": 101,
+      "n/a": 292
+    },
+    "npm-trusted-publishing": {
+      "done": 28,
+      "partial": 3,
+      "missing": 21,
+      "n/a": 377
+    },
+    "supported-python": {
+      "done": 12,
+      "partial": 1,
+      "missing": 124,
+      "n/a": 292
+    },
+    "owner": {
+      "done": 429,
+      "partial": 0,
+      "missing": 0,
+      "n/a": 0
+    },
+    "pull-request-target": {
+      "done": 236,
+      "partial": 2,
+      "missing": 37,
+      "n/a": 154
+    }
+  },
+  "2026-12-07": {
+    "zizmor": {
+      "done": 26,
+      "partial": 4,
+      "missing": 245,
+      "n/a": 154
+    },
+    "security-policy": {
+      "done": 95,
+      "partial": 1,
+      "missing": 53,
+      "n/a": 280
+    },
+    "pypi-attestations": {
+      "done": 35,
+      "partial": 1,
+      "missing": 101,
+      "n/a": 292
+    },
+    "npm-trusted-publishing": {
+      "done": 28,
+      "partial": 3,
+      "missing": 21,
+      "n/a": 377
+    },
+    "supported-python": {
+      "done": 12,
+      "partial": 1,
+      "missing": 124,
+      "n/a": 292
+    },
+    "owner": {
+      "done": 429,
+      "partial": 0,
+      "missing": 0,
+      "n/a": 0
+    },
+    "pull-request-target": {
+      "done": 236,
+      "partial": 2,
+      "missing": 37,
+      "n/a": 154
+    }
+  },
+  "2026-12-08": {
+    "zizmor": {
+      "done": 27,
+      "partial": 4,
+      "missing": 244,
+      "n/a": 154
+    },
+    "security-policy": {
+      "done": 95,
+      "partial": 1,
+      "missing": 53,
+      "n/a": 280
+    },
+    "pypi-attestations": {
+      "done": 36,
+      "partial": 1,
+      "missing": 100,
+      "n/a": 292
+    },
+    "npm-trusted-publishing": {
+      "done": 28,
+      "partial": 3,
+      "missing": 21,
+      "n/a": 377
+    },
+    "supported-python": {
+      "done": 13,
+      "partial": 1,
+      "missing": 123,
+      "n/a": 292
+    },
+    "owner": {
+      "done": 429,
+      "partial": 0,
+      "missing": 0,
+      "n/a": 0
+    },
+    "pull-request-target": {
+      "done": 238,
+      "partial": 2,
+      "missing": 35,
+      "n/a": 154
+    }
+  },
+  "2026-12-09": {
+    "zizmor": {
+      "done": 27,
+      "partial": 4,
+      "missing": 244,
+      "n/a": 154
+    },
+    "security-policy": {
+      "done": 129,
+      "partial": 2,
+      "missing": 18,
+      "n/a": 280
+    },
+    "pypi-attestations": {
+      "done": 36,
+      "partial": 1,
+      "missing": 100,
+      "n/a": 292
+    },
+    "npm-trusted-publishing": {
+      "done": 28,
+      "partial": 3,
+      "missing": 21,
+      "n/a": 377
+    },
+    "supported-python": {
+      "done": 13,
+      "partial": 1,
+      "missing": 123,
+      "n/a": 292
+    },
+    "owner": {
+      "done": 429,
+      "partial": 0,
+      "missing": 0,
+      "n/a": 0
+    },
+    "pull-request-target": {
+      "done": 241,
+      "partial": 2,
+      "missing": 32,
+      "n/a": 154
+    }
+  },
+  "2026-12-10": {
+    "zizmor": {
+      "done": 27,
+      "partial": 4,
+      "missing": 244,
+      "n/a": 154
+    },
+    "security-policy": {
+      "done": 129,
+      "partial": 2,
+      "missing": 18,
+      "n/a": 280
+    },
+    "pypi-attestations": {
+      "done": 38,
+      "partial": 1,
+      "missing": 98,
+      "n/a": 292
+    },
+    "npm-trusted-publishing": {
+      "done": 28,
+      "partial": 3,
+      "missing": 21,
+      "n/a": 377
+    },
+    "supported-python": {
+      "done": 14,
+      "partial": 1,
+      "missing": 122,
+      "n/a": 292
+    },
+    "owner": {
+      "done": 429,
+      "partial": 0,
+      "missing": 0,
+      "n/a": 0
+    },
+    "pull-request-target": {
+      "done": 241,
+      "partial": 2,
+      "missing": 32,
+      "n/a": 154
+    }
+  },
+  "2026-12-11": {
+    "zizmor": {
+      "done": 27,
+      "partial": 4,
+      "missing": 244,
+      "n/a": 154
+    },
+    "security-policy": {
+      "done": 129,
+      "partial": 2,
+      "missing": 18,
+      "n/a": 280
+    },
+    "pypi-attestations": {
+      "done": 39,
+      "partial": 1,
+      "missing": 97,
+      "n/a": 292
+    },
+    "npm-trusted-publishing": {
+      "done": 28,
+      "partial": 3,
+      "missing": 21,
+      "n/a": 377
+    },
+    "supported-python": {
+      "done": 16,
+      "partial": 1,
+      "missing": 120,
+      "n/a": 292
+    },
+    "owner": {
+      "done": 429,
+      "partial": 0,
+      "missing": 0,
+      "n/a": 0
+    },
+    "pull-request-target": {
+      "done": 241,
+      "partial": 2,
+      "missing": 32,
+      "n/a": 154
+    }
+  },
+  "2026-12-12": {
+    "zizmor": {
+      "done": 27,
+      "partial": 4,
+      "missing": 243,
+      "n/a": 154
+    },
+    "security-policy": {
+      "done": 129,
+      "partial": 2,
+      "missing": 18,
+      "n/a": 279
+    },
+    "pypi-attestations": {
+      "done": 40,
+      "partial": 1,
+      "missing": 96,
+      "n/a": 291
+    },
+    "npm-trusted-publishing": {
+      "done": 28,
+      "partial": 3,
+      "missing": 21,
+      "n/a": 376
+    },
+    "supported-python": {
+      "done": 17,
+      "partial": 1,
+      "missing": 119,
+      "n/a": 291
+    },
+    "owner": {
+      "done": 428,
+      "partial": 0,
+      "missing": 0,
+      "n/a": 0
+    },
+    "pull-request-target": {
+      "done": 240,
+      "partial": 2,
+      "missing": 32,
+      "n/a": 154
+    }
+  },
+  "2026-12-13": {
+    "zizmor": {
+      "done": 27,
+      "partial": 4,
+      "missing": 243,
+      "n/a": 154
+    },
+    "security-policy": {
+      "done": 129,
+      "partial": 2,
+      "missing": 18,
+      "n/a": 279
+    },
+    "pypi-attestations": {
+      "done": 40,
+      "partial": 1,
+      "missing": 96,
+      "n/a": 291
+    },
+    "npm-trusted-publishing": {
+      "done": 28,
+      "partial": 3,
+      "missing": 21,
+      "n/a": 376
+    },
+    "supported-python": {
+      "done": 17,
+      "partial": 1,
+      "missing": 119,
+      "n/a": 291
+    },
+    "owner": {
+      "done": 428,
+      "partial": 0,
+      "missing": 0,
+      "n/a": 0
+    },
+    "pull-request-target": {
+      "done": 240,
+      "partial": 2,
+      "missing": 32,
+      "n/a": 154
+    }
+  },
+  "2026-12-14": {
+    "zizmor": {
+      "done": 27,
+      "partial": 4,
+      "missing": 243,
+      "n/a": 154
+    },
+    "security-policy": {
+      "done": 129,
+      "partial": 2,
+      "missing": 18,
+      "n/a": 279
+    },
+    "pypi-attestations": {
+      "done": 40,
+      "partial": 1,
+      "missing": 96,
+      "n/a": 291
+    },
+    "npm-trusted-publishing": {
+      "done": 28,
+      "partial": 3,
+      "missing": 21,
+      "n/a": 376
+    },
+    "supported-python": {
+      "done": 17,
+      "partial": 1,
+      "missing": 119,
+      "n/a": 291
+    },
+    "owner": {
+      "done": 428,
+      "partial": 0,
+      "missing": 0,
+      "n/a": 0
+    },
+    "pull-request-target": {
+      "done": 240,
+      "partial": 2,
+      "missing": 32,
+      "n/a": 154
+    }
+  },
+  "2026-12-15": {
+    "zizmor": {
+      "done": 28,
+      "partial": 4,
+      "missing": 242,
+      "n/a": 154
+    },
+    "security-policy": {
+      "done": 129,
+      "partial": 2,
+      "missing": 18,
+      "n/a": 279
+    },
+    "pypi-attestations": {
+      "done": 40,
+      "partial": 1,
+      "missing": 96,
+      "n/a": 291
+    },
+    "npm-trusted-publishing": {
+      "done": 28,
+      "partial": 3,
+      "missing": 21,
+      "n/a": 376
+    },
+    "supported-python": {
+      "done": 20,
+      "partial": 1,
+      "missing": 116,
+      "n/a": 291
+    },
+    "owner": {
+      "done": 428,
+      "partial": 0,
+      "missing": 0,
+      "n/a": 0
+    },
+    "pull-request-target": {
+      "done": 240,
+      "partial": 2,
+      "missing": 32,
+      "n/a": 154
+    }
+  },
+  "2026-12-16": {
+    "zizmor": {
+      "done": 28,
+      "partial": 4,
+      "missing": 242,
+      "n/a": 154
+    },
+    "security-policy": {
+      "done": 129,
+      "partial": 2,
+      "missing": 18,
+      "n/a": 279
+    },
+    "pypi-attestations": {
+      "done": 40,
+      "partial": 1,
+      "missing": 96,
+      "n/a": 291
+    },
+    "npm-trusted-publishing": {
+      "done": 28,
+      "partial": 3,
+      "missing": 21,
+      "n/a": 376
+    },
+    "supported-python": {
+      "done": 20,
+      "partial": 1,
+      "missing": 116,
+      "n/a": 291
+    },
+    "owner": {
+      "done": 428,
+      "partial": 0,
+      "missing": 0,
+      "n/a": 0
+    },
+    "pull-request-target": {
+      "done": 240,
+      "partial": 2,
+      "missing": 32,
+      "n/a": 154
+    }
   }
 }

@@ -8,15 +8,24 @@ shallowest folder (deeper copies are usually stubs or vendored).
 Downloads: pypistats.org (last 30 days) and api.npmjs.org (last month).
 Dependents and last published date: deps.dev (see deps_dev).
 How the latest release was published, and the Python versions it allows: PyPI and npm (see publishing).
+Releases of the last RECENT_DAYS days: deps.dev, with release notes from git tags or PyPI (see recent_releases).
 
-Usage: python scripts/3_packages.py    Output: output/packages.json
+Usage: python scripts/3_packages.py [--all-downloads]    Output: output/packages.json, output/releases.csv
+--all-downloads fetches every download count, instead of reusing most of the last run's.
 """
 
+import argparse
+import csv
+import os
 import re
+import subprocess
+import time
+import zlib
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date, timedelta
 from pathlib import PurePosixPath
 
-from common import OUTPUT, fetch_json, github_repos_in, load_json, pep503, quote, save_json
+from common import OUTPUT, Progress, fetch_json, github_repos_in, load_json, pep503, quote, retries, save_json
 
 
 def registry_entry(system: str, name: str) -> dict | None:
@@ -31,7 +40,9 @@ def registry_entry(system: str, name: str) -> dict | None:
         people = [info.get(key) or "" for key in ("author", "author_email", "maintainer", "maintainer_email")]
         name = info["name"]
     else:
-        body = fetch_json(f"https://registry.npmjs.org/{quote(name)}/latest", delay=2)  # 8 threads: ~4 requests/s
+        # With no wait, 8 threads on kept-open connections got npm to refuse us for minutes (HTTP 429). 0.1 s gives
+        # about the rate of the runs that opened a connection per request, which npm accepted.
+        body = fetch_json(f"https://registry.npmjs.org/{quote(name)}/latest", delay=0.1)
         if not isinstance(body, dict) or "version" not in body:
             return None
         repository = body.get("repository")
@@ -73,12 +84,45 @@ def reason(repo: dict, system: str, entry: dict, declared: bool, jupyter_orgs: s
     return None
 
 
+# api.npmjs.org allows about 40 requests a minute: it refused the 41st in a row, and 0.68 a second got through. Its
+# refusals say "Retry-After: 0", so we keep under the limit instead.
+NPM_DOWNLOADS_DELAY = 1.5
+
+
 def downloads(system: str, name: str) -> int | None:
     if system == "PYPI":
+        # pypistats.org allows 60 requests per window (its X-RateLimit headers); past that, fetch_json waits for the reset.
         body = fetch_json(f"https://pypistats.org/api/packages/{quote(pep503(name))}/recent", delay=1.1)
         return body["data"]["last_month"] if body else None
-    body = fetch_json(f"https://api.npmjs.org/downloads/point/last-month/{quote(name)}", delay=1)
+    body = fetch_json(f"https://api.npmjs.org/downloads/point/last-month/{quote(name)}", delay=NPM_DOWNLOADS_DELAY)
     return body["downloads"] if body else None
+
+
+def reused_downloads(previous: dict, day: int) -> dict:
+    """The download counts of the last run to keep, by (system, name). They are monthly totals and the slowest thing to
+    fetch, as both sites limit how often we ask, so each day only a seventh of them is fetched again."""
+    return {
+        (p["system"], p["name"]): p["downloads_last_month"]
+        for p in previous.get("accepted", []) + previous.get("archived_repos", [])
+        if p["downloads_last_month"] is not None and zlib.crc32(p["name"].encode()) % 7 != day % 7
+    }
+
+
+def npm_bulk_downloads(names: list[str]) -> dict[str, int | None]:
+    """Last month's downloads of unscoped npm packages, up to 128 per request. npm takes no scoped names in bulk."""
+    counts = {}
+    for start in range(0, len(names), 128):
+        batch = names[start : start + 128]
+        url = "https://api.npmjs.org/downloads/point/last-month/" + ",".join(quote(name) for name in batch)
+        body = fetch_json(url, delay=NPM_DOWNLOADS_DELAY) or {}
+        if len(batch) == 1:  # for one name, npm answers with that package's counts, not a mapping
+            body = {batch[0]: body}
+        counts |= {name: (body.get(name) or {}).get("downloads") for name in batch}  # null: no such package
+    return counts
+
+
+def deps_dev_package(system: str, name: str) -> str:
+    return f"systems/{system.lower()}/packages/{quote(pep503(name) if system == 'PYPI' else name)}"
 
 
 def deps_dev(system: str, name: str) -> dict:
@@ -88,7 +132,7 @@ def deps_dev(system: str, name: str) -> dict:
     dependents is the largest count over its default and 12 newest versions. All are None if deps.dev does not
     know the package.
     """
-    package = f"systems/{system.lower()}/packages/{quote(pep503(name) if system == 'PYPI' else name)}"
+    package = deps_dev_package(system, name)
     info = fetch_json(f"https://api.deps.dev/v3/{package}")
     if info is None:
         return {"dependents": None, "last_published": None, "latest_published": None}
@@ -109,18 +153,83 @@ def deps_dev(system: str, name: str) -> dict:
 
 
 def publishing(system: str, name: str) -> dict:
-    """Whether the latest release has an attestation on every file (PyPI) or used trusted publishing (npm), and for
-    PyPI its Requires-Python."""
+    """Whether the latest release has attestations (on PyPI on every file, on npm as provenance), for npm whether it
+    used trusted publishing and is deprecated, and for PyPI its Requires-Python and whether the project is archived."""
     if system == "PYPI":
         body = fetch_json(f"https://pypi.org/pypi/{quote(name)}/json")
         version, files = body["info"]["version"], [file["filename"] for file in body["urls"]]
         base = f"https://pypi.org/integrity/{quote(name)}/{quote(version)}"
+        # Only the simple API says a project is archived.
+        simple = fetch_json(
+            f"https://pypi.org/simple/{quote(pep503(name))}/?format=application/vnd.pypi.simple.v1+json"
+        )
         return {
+            "archived": ((simple or {}).get("project-status") or {}).get("status") == "archived",
             "attested": bool(files) and all(fetch_json(f"{base}/{quote(file)}/provenance") for file in files),
             "requires_python": body["info"].get("requires_python") or None,
         }
-    body = fetch_json(f"https://registry.npmjs.org/{quote(name)}/latest", delay=2)
-    return {"trusted_publishing": bool((body.get("_npmUser") or {}).get("trustedPublisher"))}
+    body = fetch_json(f"https://registry.npmjs.org/{quote(name)}/latest", delay=0.1)
+    return {
+        "attested": bool((body.get("dist") or {}).get("attestations")),
+        "deprecated": bool(body.get("deprecated")),  # npm's "archived", set version by version
+        "trusted_publishing": bool((body.get("_npmUser") or {}).get("trustedPublisher")),
+    }
+
+
+RECENT_DAYS = 90
+RELEASES_HEADER = ["date", "system", "package", "version", "repo", "notes"]
+
+
+def git_tags(full_name: str) -> list[str]:
+    """The tags of a GitHub repo. git needs no API token and has no rate limit."""
+    command = ["git", "ls-remote", "--tags", "--refs", f"https://github.com/{full_name}"]
+    # A repo that is gone makes git ask for a password; the prompt is off, so it fails and has no tags.
+    listing = subprocess.run(command, capture_output=True, text=True, env=os.environ | {"GIT_TERMINAL_PROMPT": "0"})
+    return [line.split("refs/tags/", 1)[1] for line in listing.stdout.splitlines()]
+
+
+def changelog_url(system: str, name: str) -> str | None:
+    """The link a PyPI project gives to its changelog or release notes, if any. npm has no such field."""
+    if system != "PYPI":
+        return None
+    urls = ((fetch_json(f"https://pypi.org/pypi/{quote(name)}/json") or {}).get("info") or {}).get("project_urls")
+    for label, url in (urls or {}).items():
+        if re.search(r"change|release|history|news|what.?s.?new", label, re.I):
+            return url
+    return None
+
+
+def notes_url(full_name: str, name: str, version: str, tags: list[str], changelog: str | None) -> str | None:
+    """Where to read about a release: the GitHub release of the tag named after the version, as a monorepo or a single
+    package names it, or else the changelog the package links to."""
+    wanted = {version, f"v{version}"}
+    for prefix in {name, pep503(name), name.split("/")[-1]}:
+        wanted |= {f"{prefix}@{version}", f"{prefix}@v{version}", f"{prefix}-{version}", f"{prefix}-v{version}"}
+    wanted = {tag.lower() for tag in wanted}
+    for tag in tags:
+        if tag.lower() in wanted:
+            return f"https://github.com/{full_name}/releases/tag/{quote(tag)}"
+    return changelog
+
+
+def recent_releases(packages: list[dict], since: str) -> list[list]:
+    """A row per version published on or after `since`, newest first."""
+    found = []
+    for package in packages:
+        system, name = package["system"], package["name"]
+        info = fetch_json(f"https://api.deps.dev/v3/{deps_dev_package(system, name)}") or {}
+        for version in info.get("versions", []):
+            day = (version.get("publishedAt") or "")[:10]
+            if day >= since:
+                found.append([day, system, name, version["versionKey"]["version"], package["repo"]])
+    with ThreadPoolExecutor(8) as pool:
+        repos = sorted({row[4] for row in found})
+        tags = dict(zip(repos, pool.map(git_tags, repos)))
+    changelogs = {(system, name): changelog_url(system, name) for _, system, name, _, _ in found}
+    for row in found:
+        _, system, name, version, repo = row
+        row.append(notes_url(repo, name, version, tags[repo], changelogs[system, name]) or "")
+    return sorted(found, key=lambda row: (row[0], row[1], row[2], row[3]), reverse=True)
 
 
 def find_candidates(repos: dict, scan: dict) -> dict:
@@ -165,27 +274,87 @@ def pick_publishers(candidates: dict, entries: dict, repos: dict, jupyter_orgs: 
     return accepted, rejected
 
 
+def archived_repo_packages(full_names: list[str], reused: dict) -> list[dict]:
+    """The PyPI and npm packages of archived repos. Those aren't cloned, so a package is found only if it has the repo's
+    name and links back to it."""
+    found = []
+    for full_name in full_names:
+        for system in ("PYPI", "NPM"):
+            entry = registry_entry(system, full_name.split("/")[1].lower())
+            if entry and full_name.lower() in entry["links"]:
+                name = entry["name"]
+                package = {
+                    "system": system,
+                    "name": name,
+                    "repo": full_name,
+                    "downloads_last_month": reused[system, name]
+                    if (system, name) in reused
+                    else downloads(system, name),
+                }
+                found.append(package | deps_dev(system, name) | publishing(system, name))
+    return found
+
+
+def took(what: str, since: float) -> float:
+    """Print how long a part took, for the run log, and return the time now."""
+    now = time.perf_counter()
+    print(f"{what}: {now - since:.0f} s; retries so far: {retries()}", flush=True)
+    return now
+
+
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--all-downloads", action="store_true", help="reuse no download count from the last run")
+    args = parser.parse_args()
+    start = time.perf_counter()
     inventory = load_json(OUTPUT / "repos.json")
     repos = {repo["full_name"]: repo for repo in inventory["repos"]}
     scan = load_json(OUTPUT / "scan.json")
 
     candidates = find_candidates(repos, scan)
     names = sorted({(system, name) for system, name, _ in candidates})
+    lookup = Progress("registry lookups", len(names)).wrap(lambda key: registry_entry(*key))
     with ThreadPoolExecutor(8) as pool:
-        entries = dict(zip(names, pool.map(lambda key: registry_entry(*key), names)))
+        entries = dict(zip(names, pool.map(lookup, names)))
     packages, rejected = pick_publishers(candidates, entries, repos, set(inventory["orgs"]))
+    start = took(f"{len(names)} registry lookups", start)
 
-    with ThreadPoolExecutor(8) as pool:
-        known = list(
-            pool.map(lambda p: deps_dev(p["system"], p["name"]) | publishing(p["system"], p["name"]), packages)
-        )
+    describe = Progress("deps.dev and publishing", len(packages)).wrap(
+        lambda p: deps_dev(p["system"], p["name"]) | publishing(p["system"], p["name"])
+    )
+    with ThreadPoolExecutor(16) as pool:  # mostly deps.dev, up to 14 requests per package
+        known = list(pool.map(describe, packages))
+    start = took(f"deps.dev and publishing of {len(packages)} packages", start)
+
+    path = OUTPUT / "packages.json"
+    previous = load_json(path) if path.exists() and not args.all_downloads else {}
+    reused = reused_downloads(previous, date.today().toordinal())
+    counted = Progress("downloads", len(packages))
+
+    def count_downloads(system):
+        since = time.perf_counter()
+        mine = [package for package in packages if package["system"] == system]
+        unscoped = [p["name"] for p in mine if system == "NPM" and not p["name"].startswith("@")]
+        known_counts = {name: count for (of, name), count in reused.items() if of == system}
+        bulk = known_counts | npm_bulk_downloads([name for name in unscoped if name not in known_counts])
+        for package in mine:
+            name = package["name"]
+            package["downloads_last_month"] = bulk[name] if name in bulk else downloads(system, name)
+            counted.tick()
+        return time.perf_counter() - since
+
+    # pypistats.org and api.npmjs.org limit how often we may call them: one request at a time to each, both at once.
+    with ThreadPoolExecutor(2) as pool:
+        pypi, npm = pool.map(count_downloads, ("PYPI", "NPM"))  # unpacking raises any error from the threads
+    took(f"downloads (PyPI {pypi:.0f} s, npm {npm:.0f} s)", start)
     for package, deps in zip(packages, known):
-        # One at a time, because pypistats.org and api.npmjs.org limit how often we may call them.
-        package["downloads_last_month"] = downloads(package["system"], package["name"])
         package.update(deps)
 
-    save_json(OUTPUT / "packages.json", {"accepted": packages, "rejected": rejected})
+    archived = archived_repo_packages([repo["full_name"] for repo in inventory["archived_repos"]], reused)
+    save_json(OUTPUT / "packages.json", {"accepted": packages, "rejected": rejected, "archived_repos": archived})
+    releases = recent_releases(packages, (date.today() - timedelta(days=RECENT_DAYS)).isoformat())
+    with open(OUTPUT / "releases.csv", "w", newline="", encoding="utf-8") as file:
+        csv.writer(file, lineterminator="\n").writerows([RELEASES_HEADER, *releases])
     n_repos = len({p["repo"] for p in packages})
     print(f"{len(packages)} packages from {n_repos} repos; {len(rejected)} candidates rejected")
 

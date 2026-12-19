@@ -4,15 +4,26 @@ Each topic in scripts/topics/ reads a repo's facts from scan.json and jupyter_re
 repo and topic, so a new topic adds rows, not columns. It also keeps the number of repos per topic and status for each
 day, to show progress.
 
-Usage: python scripts/8_topics.py    Output: output/topics.json, output/topics_history.json
+Usage: python scripts/8_topics.py    Output: output/topics.json, output/topics_history.json,
+output/security_policy_history.json,
+output/attestations_history.json
 """
 
 import json
 from collections import Counter
 from dataclasses import asdict
 
-from common import OUTPUT, load_json, save_json
-from topics import STATUSES, npm_trusted_publishing, pypi_attestations, security_policy, supported_python, zizmor
+from common import OUTPUT, load_json, pypi_publishing, save_json
+from topics import (
+    STATUSES,
+    npm_trusted_publishing,
+    owner,
+    pull_request_target,
+    pypi_attestations,
+    security_policy,
+    supported_python,
+    zizmor,
+)
 
 TOPICS = [
     zizmor.TOPIC,
@@ -20,8 +31,12 @@ TOPICS = [
     pypi_attestations.TOPIC,
     npm_trusted_publishing.TOPIC,
     supported_python.TOPIC,
+    owner.TOPIC,
+    pull_request_target.TOPIC,
 ]
 HISTORY = OUTPUT / "topics_history.json"
+COVERAGE = OUTPUT / "security_policy_history.json"
+ATTESTATIONS = OUTPUT / "attestations_history.json"
 
 
 def answer(repos: dict, scan: dict, day: str) -> list[dict]:
@@ -46,6 +61,40 @@ def save_topics(topics: list[dict], rows: list[dict]):
     )
 
 
+def policy_coverage(names: list[str], scan: dict) -> dict:
+    """How many repos have a SECURITY.md, their own or their org's. Unlike the topic, it counts every repo."""
+
+    def has(name):
+        return bool(scan.get(name, {}).get("security_policy"))
+
+    covered = sum(has(name) or has(f"{name.split('/')[0]}/.github") for name in names)
+    return {"covered": covered, "repos": len(names)}
+
+
+def attestation_count(repos: list[dict], system: str) -> dict:
+    """The topic's history counts repos; this counts packages, leaving out the archived and deprecated ones.
+
+    It also splits them: PyPI's by those not attested whose workflows publish with a token (the easy ones to fix),
+    npm's by those attested with trusted publishing. Before step 3 recorded npm's attestations, trusted publishing
+    from a public repo meant provenance."""
+    counted = [
+        (repo, package)
+        for repo in repos
+        for package in repo.get("packages", [])
+        if package["system"] == system and not (package.get("archived") or package.get("deprecated"))
+    ]
+    attested = [bool(p.get("attested", p.get("trusted_publishing"))) for _, p in counted]
+    result = {"attested": sum(attested), "packages": len(counted)}
+    if system == "PYPI":
+        result["token"] = sum(
+            not done and pypi_publishing(repo["content"]["workflows"]) == "token"
+            for (repo, _), done in zip(counted, attested)
+        )
+    else:
+        result["trusted"] = sum(done and bool(p.get("trusted_publishing")) for (_, p), done in zip(counted, attested))
+    return result
+
+
 def main():
     scan = load_json(OUTPUT / "scan.json")
     inventory = load_json(OUTPUT / "jupyter_repos.json")
@@ -55,6 +104,16 @@ def main():
     history = load_json(HISTORY) if HISTORY.exists() else {}
     history[inventory["fetched_on"]] = counts(rows)  # a rerun on the same day replaces it
     save_json(HISTORY, dict(sorted(history.items())))
+
+    coverage = load_json(COVERAGE) if COVERAGE.exists() else {}
+    coverage[inventory["fetched_on"]] = policy_coverage([repo["full_name"] for repo in inventory["repos"]], scan)
+    save_json(COVERAGE, dict(sorted(coverage.items())))
+
+    attestations = load_json(ATTESTATIONS) if ATTESTATIONS.exists() else {}
+    attestations[inventory["fetched_on"]] = {
+        system.lower(): attestation_count(inventory["repos"], system) for system in ("PYPI", "NPM")
+    }
+    save_json(ATTESTATIONS, dict(sorted(attestations.items())))
     print(f"answered {len(TOPICS)} topics for {len(scan)} repos")
 
 
